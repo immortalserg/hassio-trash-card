@@ -96,7 +96,13 @@ class TrashCardEditor extends LitElement {
       ...configDefaults,
       ...config.type === `custom:${TRASH_CARD_BADGE_NAME}` ?
         {
-          next_days: 90, day_style: 'counter', color_mode: 'icon', hide_time_range: true
+          next_days: 90,
+          day_style: 'counter',
+          color_mode: 'icon',
+          hide_time_range: true,
+          badge_order: 'first',
+          badge_same_day: 'count',
+          badge_display: config.with_label === false ? 'date' : 'name_date'
         } :
         {},
       ...config
