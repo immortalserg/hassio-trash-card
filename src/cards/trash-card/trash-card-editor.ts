@@ -3,7 +3,7 @@ import { assert } from 'superstruct';
 import { computeDarkMode } from '../../utils/computeDarkMode';
 import memoizeOne from 'memoize-one';
 import setupCustomlocalize from '../../localize';
-import { TRASH_CARD_EDITOR_NAME } from './const';
+import { TRASH_CARD_BADGE_NAME, TRASH_CARD_EDITOR_NAME } from './const';
 import { css, html, LitElement, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { entityCardConfigStruct } from './trash-card-config';
@@ -94,6 +94,11 @@ class TrashCardEditor extends LitElement {
 
     this.config = {
       ...configDefaults,
+      ...config.type === `custom:${TRASH_CARD_BADGE_NAME}` ?
+        {
+          next_days: 90, day_style: 'counter', color_mode: 'icon', hide_time_range: true
+        } :
+        {},
       ...config
     } as TrashCardConfig;
   }
@@ -390,11 +395,11 @@ class TrashCardEditor extends LitElement {
       delete config.language;
     }
 
-    if (config.color_mode === 'background') {
+    if (config.color_mode === 'background' && config.type !== `custom:${TRASH_CARD_BADGE_NAME}`) {
       delete config.color_mode;
     }
 
-    if (config.day_style === 'default') {
+    if (config.day_style === 'default' && config.type !== `custom:${TRASH_CARD_BADGE_NAME}`) {
       delete config.day_style;
     }
     if (config.day_style !== 'custom') {
