@@ -1,25 +1,55 @@
 name: Release
 on:
   push:
-    tags:
-      - "*.*.*"
+    branches:
+      - main
+    paths:
+      - package.json
+      - .github/workflows/release.yaml
+  workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: trashcard-plus-release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
       - name: Install
         run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Validate
+        run: |
+          npm run lint
+          npm test -- --runInBand
       - name: Build
         run: npm run build
-      - name: Release
-        uses: softprops/action-gh-release@v1
-        if: startsWith(github.ref, 'refs/tags/')
-        with:
-            draft: true
-            generate_release_notes: true
-            token: ${{ secrets.GITHUB_TOKEN }}
-            files: dist/*.js
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          test -s dist/trashcard-plus.js
+          if gh release view "$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $version already exists; no changes made."
+            exit 0
+          fi
+          if [[ "$version" == "2.5.0" ]]; then
+            notes="First TrashCard Plus release: independent HACS install and custom:trash-card-plus type; configurable collection-date colors; expanded localization (French, German, Russian, Luxembourgish, Ukrainian, European Portuguese, Italian and Spanish)."
+          else
+            notes="TrashCard Plus $version"
+          fi
+          gh release create "$version" dist/trashcard-plus.js \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "TrashCard Plus $version" --notes "$notes" --generate-notes
