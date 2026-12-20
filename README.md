@@ -246,7 +246,7 @@ pattern:
 
 ### Collection-date colors
 
-In the Appearance editor or in YAML, set optional inclusive day ranges:
+In the card editor, open **Collection-date colors** to add optional inclusive day ranges. Use the color swatches to open the system color picker for the background, text and icon; clear a field to retain its original style. CSS colors can still be entered manually. The equivalent YAML is:
 
 ```yaml
 day_color_rules:

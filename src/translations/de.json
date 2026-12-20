@@ -60,6 +60,8 @@
                 "helper": "Prüfung aller x Minuten auf Änderungen im Kalender."
             },
             "day_color_rules": {
+                "add_rule": "Regel hinzufügen",
+                "reset_color": "Farbe zurücksetzen",
                 "title": "Farben nach Abholtermin",
                 "helper": "Die erste passende Regel gilt. CSS-Farben oder HEX verwenden; leere Felder behalten die ursprüngliche Darstellung.",
                 "min_days": "Mindestanzahl Tage bis zur Abholung",

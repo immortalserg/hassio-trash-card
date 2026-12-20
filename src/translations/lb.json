@@ -68,6 +68,8 @@
                 "helper": "Aktivéiert dës Optioun fir nëmmen Evenementer fir de ganzen Dag unzeweisen."
             },
             "day_color_rules": {
+                "add_rule": "Reegel derbäisetzen",
+                "reset_color": "Faarf zerécksetzen",
                 "title": "Faarwen nom Ofhuelungsdatum",
                 "helper": "Déi éischt passend Reegel gëllt. Benotzt CSS-Faarwen oder HEX; eidel Felder behalen dat ursprénglecht Ausgesinn.",
                 "min_days": "Minimum Deeg bis zur Ofhuelung",

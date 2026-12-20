@@ -68,6 +68,8 @@
                 "helper": "If you only want to use all-day entries, please activate this option, otherwise all entries will be used."
             },
             "day_color_rules": {
+                "add_rule": "Add rule",
+                "reset_color": "Reset color",
                 "title": "Colors by collection date",
                 "helper": "First matching range wins. Use CSS color names or hex values; leave colors empty to preserve the original appearance.",
                 "min_days": "Minimum days until collection",

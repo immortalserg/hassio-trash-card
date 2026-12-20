@@ -68,6 +68,8 @@
                 "helper": "Ative esta opção para mostrar apenas eventos de dia inteiro."
             },
             "day_color_rules": {
+                "add_rule": "Adicionar regra",
+                "reset_color": "Repor cor",
                 "title": "Cores por data de recolha",
                 "helper": "Aplica-se a primeira regra correspondente. Utilize cores CSS ou HEX; deixe os campos vazios para manter o aspeto original.",
                 "min_days": "Mínimo de dias até à recolha",

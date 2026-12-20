@@ -68,6 +68,8 @@
                 "helper": "Activa esta opción para mostrar solo eventos de día completo."
             },
             "day_color_rules": {
+                "add_rule": "Añadir regla",
+                "reset_color": "Restablecer color",
                 "title": "Colores según la fecha de recogida",
                 "helper": "Se aplica la primera regla coincidente. Usa colores CSS o HEX; deja los campos vacíos para mantener el aspecto original.",
                 "min_days": "Mínimo de días hasta la recogida",

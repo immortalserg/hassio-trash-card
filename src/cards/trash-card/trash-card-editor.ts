@@ -9,10 +9,11 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { entityCardConfigStruct } from './trash-card-config';
 import { getPatternOthersSchema, getPatternSchema, getSchema } from './formSchemas';
 import { fireEvent } from '../../utils/fireEvent';
+import { getPickerColor, withRuleColor } from '../../utils/dayColorPicker';
 
 import './trash-card-pattern-editor';
 
-import type { TrashCardConfig } from './trash-card-config';
+import type { DayColorRule, TrashCardConfig } from './trash-card-config';
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import type { HomeAssistant } from '../../utils/ha';
 import type { SubElementEditorConfig } from './trash-card-pattern-editor';
@@ -257,6 +258,90 @@ class TrashCardEditor extends LitElement {
     fireEvent(this, 'config-changed', { config });
   }
 
+  private updateDayRules (rules: DayColorRule[]): void {
+    if (!this.config) {
+      return;
+    }
+    const config: TrashCardConfig = { ...this.config, day_color_rules: rules };
+
+    if (rules.length === 0) {
+      delete config.day_color_rules;
+    }
+    this.config = config;
+    this.emitConfig(config);
+  }
+
+  private renderDayRules () {
+    const rules = this.config?.day_color_rules ?? [];
+    const localize = setupCustomlocalize(this.hass, this.config?.language);
+    const label = (field: string) => localize(`editor.form.day_color_rules.${field}`);
+    const updateRule = (index: number, rule: DayColorRule) =>
+      this.updateDayRules(rules.map((existing, i) => i === index ? rule : existing));
+    const colorFields = [ 'background', 'text_color', 'icon_color' ] as const;
+    const dayFields = [ 'min_days', 'max_days' ] as const;
+
+    return html`
+      <ha-expansion-panel class="day-rules-panel" outlined>
+        <div slot="header" role="heading" aria-level="3">
+          <ha-icon icon="mdi:palette"></ha-icon>
+          ${label('title')}
+        </div>
+        <div class="day-rules">
+          <div class="rule-helper">${label('helper')}</div>
+          ${rules.map((rule, index) => html`
+            <div class="day-rule">
+              <div class="day-range">
+                ${dayFields.map(field => html`
+                  <label>
+                    ${label(field)}
+                    <input type="number" step="1" required .value=${String(rule[field])}
+                      @change=${(event: Event) => {
+    const input = event.target as HTMLInputElement;
+
+    if (Number.isInteger(input.valueAsNumber)) {
+      updateRule(index, { ...rule, [field]: input.valueAsNumber });
+    } else {
+      input.value = String(rule[field]);
+    }
+  }}>
+                  </label>
+                `)}
+                <ha-icon-button .label=${localize('editor.card.trash.pattern.delete')}
+                  @click=${() => this.updateDayRules([ ...rules.slice(0, index), ...rules.slice(index + 1) ])}>
+                  <ha-icon icon="mdi:delete-outline"></ha-icon>
+                </ha-icon-button>
+              </div>
+              ${colorFields.map(field => html`
+                <div class="day-color">
+                  <label for=${`rule-${index}-${field}`}>${label(field)}</label>
+                  <div class="color-inputs">
+                    <input type="color" .value=${getPickerColor(rule[field])}
+                      aria-label=${label(field)} title=${label(field)}
+                      @change=${(event: Event) => updateRule(index,
+    withRuleColor(rule, field, (event.target as HTMLInputElement).value))}>
+                    <input id=${`rule-${index}-${field}`} type="text" .value=${rule[field] ?? ''}
+                      placeholder="—"
+                      @change=${(event: Event) => updateRule(index,
+    withRuleColor(rule, field, (event.target as HTMLInputElement).value))}>
+                    <ha-icon-button .label=${label('reset_color')}
+                      ?disabled=${!rule[field]}
+                      @click=${() => updateRule(index, withRuleColor(rule, field, ''))}>
+                      <ha-icon icon="mdi:close"></ha-icon>
+                    </ha-icon-button>
+                  </div>
+                </div>
+              `)}
+            </div>
+          `)}
+          <mwc-button @click=${() => this.updateDayRules([ ...rules, { min_days: 0, max_days: 1 }])}>
+            <ha-icon icon="mdi:plus" slot="icon"></ha-icon>
+            ${label('add_rule')}
+          </mwc-button>
+        </div>
+      </ha-expansion-panel>
+    `;
+  }
+
   protected render () {
     if (!this.hass || !this.config) {
       return nothing;
@@ -274,6 +359,7 @@ class TrashCardEditor extends LitElement {
         .computeHelper=${this.computeHelper}
         @value-changed=${this.valueChanged}
       ></ha-form>
+      ${this.renderDayRules()}
       <ha-expansion-panel id="pattern-expansion-panel" outlined >
         <div slot="header" role="heading" aria-level="3" >
           <ha-icon icon="mdi:image-filter-center-focus">
@@ -283,13 +369,22 @@ class TrashCardEditor extends LitElement {
         <div class="content">
           ${this.renderFormPatternsEditor()}
         </div>
-      </ha-form-expandable>
+      </ha-expansion-panel>
 
     `;
   }
 
   protected valueChanged (ev: CustomEvent): void {
     const config = { ...ev.detail.value };
+
+    if (this.config?.day_color_rules) {
+      config.day_color_rules = this.config.day_color_rules;
+    }
+    this.emitConfig(config);
+  }
+
+  private emitConfig (value: TrashCardConfig): void {
+    const config = { ...value };
 
     if (config.language === 'auto') {
       delete config.language;
@@ -320,6 +415,60 @@ class TrashCardEditor extends LitElement {
   public static get styles (): CSSResultGroup {
     return [
       css`
+        .day-rules-panel {
+          display: block;
+          margin-top: 16px;
+        }
+        .day-rules {
+          padding: 12px;
+          display: grid;
+          gap: 12px;
+        }
+        .rule-helper {
+          color: var(--secondary-text-color);
+          font-size: 13px;
+        }
+        .day-rule {
+          border: 1px solid var(--divider-color);
+          border-radius: 8px;
+          padding: 12px;
+          display: grid;
+          gap: 10px;
+        }
+        .day-range, .color-inputs {
+          display: flex;
+          gap: 8px;
+          align-items: center;
+        }
+        .day-range label {
+          flex: 1;
+          min-width: 0;
+        }
+        .day-range label, .day-color {
+          display: grid;
+          gap: 4px;
+          font-size: 13px;
+        }
+        .day-rule input {
+          min-width: 0;
+          height: 40px;
+          box-sizing: border-box;
+          border: 1px solid var(--divider-color);
+          border-radius: 6px;
+          background: var(--card-background-color);
+          color: var(--primary-text-color);
+          font: inherit;
+          padding: 8px;
+        }
+        .day-rule input[type="color"] {
+          width: 48px;
+          padding: 4px;
+          cursor: pointer;
+          flex: none;
+        }
+        .color-inputs input[type="text"] {
+          flex: 1;
+        }
         #trashcard-pattern-editor header {
           display: flex;
           justify-content: space-between;

@@ -64,6 +64,8 @@
         "helper": "Filtra gli eventi in base a una determinata posizione; se non viene indicato nulla, vengono utilizzati tutti."
       },
       "day_color_rules": {
+        "add_rule": "Aggiungi regola",
+        "reset_color": "Ripristina colore",
         "title": "Colori in base alla data di raccolta",
         "helper": "Si applica la prima regola corrispondente. Usa colori CSS o HEX; lascia i campi vuoti per mantenere l’aspetto originale.",
         "min_days": "Giorni minimi alla raccolta",

@@ -135,6 +135,8 @@
         "helper": "Se você quiser usar apenas entradas para o dia inteiro, ative essa opção; caso contrário, todas as entradas serão usadas."
       },
       "day_color_rules": {
+        "add_rule": "Adicionar regra",
+        "reset_color": "Redefinir cor",
         "title": "Cores por data de coleta",
         "helper": "A primeira regra correspondente é aplicada. Use cores CSS ou HEX; deixe os campos vazios para manter a aparência original.",
         "min_days": "Mínimo de dias até a coleta",
