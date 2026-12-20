@@ -68,6 +68,8 @@
                 "helper": "Limiter aux évenements 'Toute la journée'. Si désactivé tous les évévemlents seront utilisés."
             },
             "day_color_rules": {
+                "add_rule": "Ajouter une règle",
+                "reset_color": "Réinitialiser la couleur",
                 "title": "Couleurs selon la date de collecte",
                 "helper": "La première règle correspondante s’applique. Utilisez des couleurs CSS ou HEX ; les champs vides conservent l’apparence initiale.",
                 "min_days": "Nombre minimum de jours avant la collecte",
