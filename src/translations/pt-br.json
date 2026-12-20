@@ -68,6 +68,27 @@
       }
     },
     "form": {
+      "badge": {
+        "badge_order": {
+          "title": "Posição do selo",
+          "first": "Próximo evento",
+          "second": "Segundo evento",
+          "third": "Terceiro evento"
+        },
+        "badge_same_day": {
+          "title": "Eventos no mesmo dia",
+          "single": "Eventos separados",
+          "count": "Primeiro evento + quantidade",
+          "all": "Mostrar todos os eventos"
+        },
+        "badge_display": {
+          "title": "Exibição do selo",
+          "icon": "Apenas ícone",
+          "name": "Ícone e nome",
+          "date": "Ícone e data",
+          "name_date": "Ícone, nome e data"
+        }
+      },
       "tabs": {
         "patterns": "Padrões",
         "settings": "Configurações",
