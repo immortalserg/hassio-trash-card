@@ -30,14 +30,27 @@ const labels: Record<string, WasteLabels> = {
 const normalise = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036F]/gu, '').toLowerCase();
 
 // Explicit pattern matches and configured fallback labels remain authoritative.
+const findWasteCategory = (summary: string) => categories.find(entry => entry.words.some(word => normalise(summary).includes(normalise(word))));
+
+const getWastePresentation = (summary: string, locale: string) => {
+  const category = findWasteCategory(summary);
+
+  if (!category) {
+    return;
+  }
+
+  const language = locale.toLowerCase().split('-')[0];
+  const localized = labels[language] ?? labels.en;
+
+  return { icon: category.icon, color: category.color, label: localized[category.key] };
+};
+
 const getAutoWasteCategory = (item: CalendarItem, config: TrashCardConfig) => {
   if (item.type !== 'others' || config.pattern?.some(pattern => pattern.type === 'others' && pattern.label)) {
     return;
   }
 
-  const summary = normalise(item.content.summary);
-
-  return categories.find(entry => entry.words.some(word => summary.includes(normalise(word))));
+  return findWasteCategory(item.content.summary);
 };
 
 const localizeBadgeWaste = (item: CalendarItem, config: TrashCardConfig, locale: string): CalendarItem => {
@@ -58,4 +71,4 @@ const localizeBadgeWaste = (item: CalendarItem, config: TrashCardConfig, locale:
   };
 };
 
-export { getAutoWasteCategory, localizeBadgeWaste };
+export { getAutoWasteCategory, getWastePresentation, localizeBadgeWaste };

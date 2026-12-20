@@ -86,5 +86,18 @@ export default [
       }
       warn(warning);
     }
+  },
+  {
+    input: 'src/calendar-plus.ts',
+    output: {
+      file: 'dist/trashcard-plus-calendar.js',
+      format: 'es',
+      inlineDynamicImports: true
+    },
+    plugins: [
+      typescript({ declaration: false, exclude: [ '**/*.test.ts' ] }),
+      nodeResolve(),
+      ...dev ? [] : [ terser() ]
+    ]
   }
 ];

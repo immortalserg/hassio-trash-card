@@ -71,6 +71,32 @@ Add following code to the `lovelace` section in configuration.yaml:
           type: module
       ```
 
+## Optional: built-in calendar panel
+
+TrashCard Plus includes a separate optional global frontend module for the standard Home Assistant Calendar page. It recognizes and translates Luxembourg waste events, adds the matching icons and applies per-type colors. No calendar data is changed.
+
+1. Download `trashcard-plus-calendar.js` from the same GitHub release and copy it to `/config/www/` (HACS installs the dashboard card asset, not this optional extra file).
+2. Add the following to `configuration.yaml`, merging into your existing `frontend:` section if present:
+
+```yaml
+frontend:
+  extra_module_url:
+    - /local/trashcard-plus-calendar.js
+```
+
+3. Restart Home Assistant and refresh the browser. The default calendar is `calendar.waste_collection_schedule_luxembourg`. Open the built-in Calendar panel from the sidebar.
+
+Optional settings are URL parameters:
+
+- `entities=calendar.my_waste,calendar.other_waste` — only the specified calendars are modified.
+- `mode=icon` — color the icons instead of event backgrounds.
+- `language=ru` — override the Home Assistant UI language (default: auto).
+- `enabled=false` — disable the extension (or remove the module URL).
+
+Example: `/local/trashcard-plus-calendar.js?entities=calendar.my_waste&mode=icon&language=fr`.
+
+The module is independent of the dashboard card resource. It changes event display only, not the event detail dialog or raw calendar titles, and uses the same nine-language waste dictionary. Unrecognized events and unrelated calendars retain their native rendering. This optional extension depends on the internal calendar component and may need adjustments if Home Assistant changes its frontend. Update this file manually when updating the card through HACS.
+
 ## Usage
 
 ### Create events in your calendar
