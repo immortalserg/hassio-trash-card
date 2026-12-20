@@ -36,7 +36,7 @@ declare global {
   }
 }
 
-@customElement(`trash-card-pattern-editor`)
+@customElement(`trash-card-plus-pattern-editor`)
 class TrashCardPatternEditor extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
 

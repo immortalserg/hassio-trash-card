@@ -61,6 +61,7 @@ export default [
     input: 'src/trashcard.ts',
     output: {
       dir: 'dist',
+      entryFileNames: 'trashcard-plus.js',
       format: 'es',
       inlineDynamicImports: true
     },

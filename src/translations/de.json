@@ -127,7 +127,7 @@
     "card": {
         "not_found": {
             "title": "Keine Kalender ausgewählt",
-            "description": "Bitte mindestens einen Kalender für TrashCard auswählen."
+            "description": "Bitte mindestens einen Kalender für TrashCard Plus auswählen."
         },
         "trash": {
             "today": "Heute",

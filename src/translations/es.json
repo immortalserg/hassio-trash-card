@@ -127,7 +127,7 @@
     "card": {
         "not_found": {
             "title": "No se han seleccionado calendarios",
-            "description": "Selecciona al menos un calendario para usar TrashCard."
+            "description": "Selecciona al menos un calendario para usar TrashCard Plus."
         },
         "empty": {
             "description": "No se han encontrado eventos. Este mensaje solo aparece durante la edición."

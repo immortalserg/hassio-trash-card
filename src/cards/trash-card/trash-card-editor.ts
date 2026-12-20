@@ -162,7 +162,7 @@ class TrashCardEditor extends LitElement {
     }
 
     return html`
-      <trash-card-pattern-editor
+      <trash-card-plus-pattern-editor
         .language=${this.config?.language}
         .hass=${this.hass}
           .pattern=${this.config!.pattern}
@@ -170,7 +170,7 @@ class TrashCardEditor extends LitElement {
           @create-pattern-item=${this.createPatternItem}  
           @edit-pattern-item=${this.editPatternItem}
           @settings-changed=${this.valueChanged}
-      ></trash-card-pattern-editor>`;
+      ></trash-card-plus-pattern-editor>`;
   }
 
   private goBack (): void {

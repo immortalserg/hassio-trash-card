@@ -1,4 +1,4 @@
-const TRASH_CARD_NAME = `trash-card`;
+const TRASH_CARD_NAME = `trash-card-plus`;
 const TRASH_CARD_EDITOR_NAME = `${TRASH_CARD_NAME}-editor`;
 
 export {
