@@ -40,7 +40,9 @@ jobs:
         run: |
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
-          test -s dist/trashcard-plus.js
+          asset="$(node -p "require('./hacs.json').filename")"
+          test "$asset" = trashcard-plus.js
+          test -s "dist/$asset"
           if gh release view "$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $version already exists; no changes made."
             exit 0
@@ -50,6 +52,6 @@ jobs:
           else
             notes="TrashCard Plus $version"
           fi
-          gh release create "$version" dist/trashcard-plus.js \
+          gh release create "$version" "dist/$asset" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "TrashCard Plus $version" --notes "$notes" --generate-notes
