@@ -12,7 +12,7 @@ class ItemCard extends BaseItemElement {
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = setupCustomlocalize(this.hass, this.config.language);
 
     if (!hasEntities(this.config.entities)) {
       return html`

@@ -40,6 +40,8 @@ declare global {
 class TrashCardPatternEditor extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
 
+  @property({ attribute: false }) public language?: string;
+
   @state() protected pattern?: TrashCardConfig['pattern'];
 
   @state() private attached = false;
@@ -79,11 +81,11 @@ class TrashCardPatternEditor extends LitElement {
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = setupCustomlocalize(this.hass, this.language);
 
     return html`
       <div class="settings">
-      ${guard([ this.pattern ],
+      ${guard([ this.pattern, this.language, this.hass.locale.language ],
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
     () => this.pattern!.map((settingsConfig, index) =>
       html`
@@ -96,7 +98,6 @@ class TrashCardPatternEditor extends LitElement {
               <div>
                 <span> ${
 
-  // @ts-expect-error 2345
   settingsConfig.label ?? customLocalize(`editor.card.trash.pattern.type.${settingsConfig.type}`)}</span>
               </div>
             </div>

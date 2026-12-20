@@ -265,3 +265,13 @@ The first matching rule takes priority; missing fields and unmatched items retai
 normal styling. Day zero is today and negative numbers represent past start dates.
 For card-mod, the item host and its internal card/badge expose `data-days`
 (e.g. `ha-card[data-days="2"]`); the existing classes remain available.
+
+
+### Language
+
+By default TrashCard follows the Home Assistant language. Set `language: ru`
+(or choose a language in Appearance) to override only this card. Regional
+variants fall back to their base language; Portuguese supports both
+`pt-PT` and `pt-BR`. French, German, Russian, Luxembourgish, Ukrainian,
+Portuguese, Italian and Spanish include translations for the card and editor.
+Calendar event titles and custom pattern labels are not automatically translated.

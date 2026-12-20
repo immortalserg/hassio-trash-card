@@ -49,6 +49,7 @@ interface DayColorRule {
 }
 
 interface TrashCardConfig {
+  language?: string;
   day_color_rules?: DayColorRule[];
   entities?: string[];
   pattern?: ItemSettings[];
@@ -83,6 +84,7 @@ interface TrashCardConfig {
 const entityCardConfigStruct = assign(
   defaultConfigStruct,
   object({
+    language: optional(string()),
     day_color_rules: optional(array(object({
       min_days: integer(),
       max_days: integer(),

@@ -75,6 +75,10 @@
                 "background": "Background color",
                 "text_color": "Text color",
                 "icon_color": "Icon color"
+            },
+            "language": {
+                "title": "Language",
+                "auto": "Home Assistant language"
             }
         },
         "card": {

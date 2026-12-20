@@ -19,7 +19,7 @@ class ItemChip extends BaseItemElement {
     // eslint-disable-next-line prefer-destructuring
     const item = this.item;
 
-    const { day_color_rules, color_mode, hide_time_range, day_style, day_style_format, with_label } = this.config;
+    const { language, day_color_rules, color_mode, hide_time_range, day_style, day_style_format, with_label } = this.config;
 
     const daysUntil = daysTill(new Date(), item.date.start);
 
@@ -28,7 +28,7 @@ class ItemChip extends BaseItemElement {
       ...getDayColorStyle(day_color_rules, daysUntil)
     };
 
-    const content = getDateString(item, hide_time_range ?? false, day_style, day_style_format, this.hass);
+    const content = getDateString(item, hide_time_range ?? false, day_style, day_style_format, this.hass, language);
 
     const daysTillToday = Math.abs(daysUntil);
 

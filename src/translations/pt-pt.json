@@ -1,0 +1,152 @@
+{
+    "editor": {
+        "form": {
+            "color_picker": {
+                "values": {
+                    "default": "Cor predefinida"
+                }
+            },
+            "day_style": {
+                "title": "Mostrar a data do evento como",
+                "values": {
+                    "default": "Data",
+                    "counter": "Dias restantes",
+                    "weekday": "Dia da semana",
+                    "custom": "Formato de data personalizado"
+                }
+            },
+            "day_style_format": {
+                "title": "Formato de data personalizado",
+                "helper": "Defina o formato: dd = dia com zero, d = dia, MM = mês com zero, M = mês, yy = ano abreviado, yyyy = ano completo."
+            },
+            "card_style": {
+                "title": "Mostrar como",
+                "values": {
+                    "card": "Cartão padrão",
+                    "chip": "Cartão compacto",
+                    "icon": "Ícone"
+                }
+            },
+            "alignment_style": {
+                "title": "Alinhamento",
+                "values": {
+                    "left": "Esquerda",
+                    "center": "Centrado",
+                    "right": "Direita",
+                    "space": "Distribuído"
+                }
+            },
+            "color_mode": {
+                "title": "Aplicar cor a",
+                "values": {
+                    "background": "Fundo",
+                    "icon": "Ícone"
+                }
+            },
+            "layout_picker": {
+                "values": {
+                    "default": "Disposição predefinida",
+                    "vertical": "Disposição vertical",
+                    "horizontal": "Disposição horizontal"
+                }
+            },
+            "tabs": {
+                "settings": "Definições",
+                "appearance": "Aspeto",
+                "patterns": "Padrões"
+            },
+            "refresh_rate": {
+                "title": "Intervalo de atualização",
+                "helper": "Verificar alterações no calendário a cada N minutos"
+            },
+            "location": {
+                "title": "Localização",
+                "helper": "Filtrar eventos por localização; se não for indicada, são usados todos os eventos."
+            },
+            "only_all_day_events": {
+                "title": "Apenas eventos de dia inteiro",
+                "helper": "Ative esta opção para mostrar apenas eventos de dia inteiro."
+            },
+            "day_color_rules": {
+                "title": "Cores por data de recolha",
+                "helper": "Aplica-se a primeira regra correspondente. Utilize cores CSS ou HEX; deixe os campos vazios para manter o aspeto original.",
+                "min_days": "Mínimo de dias até à recolha",
+                "max_days": "Máximo de dias até à recolha",
+                "background": "Cor de fundo",
+                "text_color": "Cor do texto",
+                "icon_color": "Cor do ícone"
+            },
+            "language": {
+                "title": "Idioma",
+                "auto": "Idioma do Home Assistant"
+            }
+        },
+        "card": {
+            "generic": {
+                "icon_color": "Cor do ícone",
+                "layout": "Disposição",
+                "fill_container": "Preencher contentor",
+                "next_days": "Dias futuros",
+                "filter_events": "Filtrar eventos por padrões",
+                "drop_todayevents_from": "A partir de que hora ocultar eventos de dia inteiro",
+                "full_size": "Cartão sem margem",
+                "use_summary": "Título do evento em vez da etiqueta",
+                "hide_time_range": "Ocultar hora",
+                "event_grouping": "Mostrar apenas o próximo evento por padrão",
+                "icon_size": "Tamanho do ícone",
+                "with_label": "Mostrar etiqueta"
+            },
+            "trash": {
+                "pattern": {
+                    "title": "Editar padrão",
+                    "edit": "Editar",
+                    "delete": "Eliminar",
+                    "create": "Criar padrão",
+                    "new_custom_label": "Novo padrão",
+                    "type": {
+                        "organic": "Resíduos orgânicos",
+                        "paper": "Papel",
+                        "recycle": "Reciclagem",
+                        "waste": "Resíduos domésticos",
+                        "others": "Outros"
+                    },
+                    "fields": {
+                        "label": "Etiqueta",
+                        "color": "Cor",
+                        "icon": "Ícone",
+                        "pattern": "Padrão de deteção",
+                        "pattern_exact": "Correspondência exata",
+                        "pattern_exact_description": "O padrão deve corresponder exatamente à descrição do evento no calendário, sem distinguir maiúsculas de minúsculas.",
+                        "picture_url": "URL da imagem",
+                        "picture_url_description": "Se indicar um URL, a imagem substitui o ícone. Coloque o ficheiro em /config/www e utilize /local/[filename]."
+                    }
+                }
+            }
+        }
+    },
+    "card": {
+        "not_found": {
+            "title": "Nenhum calendário selecionado",
+            "description": "Selecione pelo menos um calendário para utilizar o TrashCard."
+        },
+        "empty": {
+            "description": "Não foram encontrados eventos. Esta mensagem só aparece durante a edição."
+        },
+        "trash": {
+            "today": "Hoje",
+            "tomorrow": "Amanhã",
+            "day": "<DAY>",
+            "today_from_till": "Hoje\ndas <START> às <END>",
+            "tomorrow_from_till": "Amanhã\ndas <START> às <END>",
+            "day_from_till": "<DAY>\ndas <START> às <END>",
+            "daysleft": "Daqui a <DAYS> dia",
+            "daysleft_from_till": "Daqui a <DAYS> dia\ndas <START> às <END>",
+            "daysleft_more": "Daqui a <DAYS> dias",
+            "daysleft_more_from_till": "Daqui a <DAYS> dias\ndas <START> às <END>",
+            "daysleftend": "Termina daqui a <DAYS> dia",
+            "daysleftend_till": "Termina daqui a <DAYS> dia\nàs <END>",
+            "daysleftend_more": "Termina daqui a <DAYS> dias",
+            "daysleftend_more_till": "Termina daqui a <DAYS> dias\nàs <END>"
+        }
+    }
+}

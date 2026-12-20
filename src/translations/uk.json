@@ -1,0 +1,160 @@
+{
+    "editor": {
+        "form": {
+            "color_picker": {
+                "values": {
+                    "default": "Колір за замовчуванням"
+                }
+            },
+            "day_style": {
+                "title": "Відображення дати події",
+                "values": {
+                    "default": "Дата",
+                    "counter": "Днів до вивезення",
+                    "weekday": "День тижня",
+                    "custom": "Власний формат дати"
+                }
+            },
+            "day_style_format": {
+                "title": "Власний формат дати",
+                "helper": "Задайте формат дати: dd — день з нулем, d — день, MM — місяць, M — місяць без нуля, yy — двозначний рік, yyyy — чотиризначний рік."
+            },
+            "card_style": {
+                "title": "Вигляд",
+                "values": {
+                    "card": "Звичайна картка",
+                    "chip": "Компактна картка",
+                    "icon": "Піктограма"
+                }
+            },
+            "alignment_style": {
+                "title": "Вирівнювання",
+                "values": {
+                    "left": "Ліворуч",
+                    "center": "По центру",
+                    "right": "Праворуч",
+                    "space": "Рівномірно"
+                }
+            },
+            "color_mode": {
+                "title": "Застосувати колір до",
+                "values": {
+                    "background": "Тла",
+                    "icon": "Піктограми"
+                }
+            },
+            "layout_picker": {
+                "values": {
+                    "default": "Звичайне компонування",
+                    "vertical": "Вертикальне компонування",
+                    "horizontal": "Горизонтальне компонування"
+                }
+            },
+            "tabs": {
+                "settings": "Налаштування",
+                "appearance": "Зовнішній вигляд",
+                "patterns": "Шаблони"
+            },
+            "refresh_rate": {
+                "title": "Інтервал оновлення",
+                "helper": "Перевіряти зміни календаря кожні N хвилин"
+            },
+            "location": {
+                "title": "Розташування",
+                "helper": "Фільтрувати події за розташуванням; якщо не задано, використовуються всі події."
+            },
+            "only_all_day_events": {
+                "title": "Лише події на весь день",
+                "helper": "Увімкніть, щоб показувати лише події на весь день."
+            },
+            "day_color_rules": {
+                "title": "Кольори за датою вивезення",
+                "helper": "Застосовується перше відповідне правило. Використовуйте CSS-кольори або HEX; порожні поля зберігають початковий вигляд.",
+                "min_days": "Мінімум днів до вивезення",
+                "max_days": "Максимум днів до вивезення",
+                "background": "Колір тла",
+                "text_color": "Колір тексту",
+                "icon_color": "Колір піктограми"
+            },
+            "language": {
+                "title": "Мова",
+                "auto": "Мова Home Assistant"
+            }
+        },
+        "card": {
+            "generic": {
+                "icon_color": "Колір піктограми",
+                "layout": "Компонування",
+                "fill_container": "Заповнити контейнер",
+                "next_days": "Днів уперед",
+                "filter_events": "Фільтрувати події за шаблонами",
+                "drop_todayevents_from": "З якого часу приховувати події на весь день",
+                "full_size": "Картка без відступів",
+                "use_summary": "Назва події замість підпису",
+                "hide_time_range": "Приховати час",
+                "event_grouping": "Показувати лише найближчу подію кожного шаблону",
+                "icon_size": "Розмір піктограми",
+                "with_label": "Показувати підпис"
+            },
+            "trash": {
+                "pattern": {
+                    "title": "Редагувати шаблон",
+                    "edit": "Редагувати",
+                    "delete": "Видалити",
+                    "create": "Створити шаблон",
+                    "new_custom_label": "Новий шаблон",
+                    "type": {
+                        "organic": "Біовідходи",
+                        "paper": "Папір",
+                        "recycle": "Вторсировина",
+                        "waste": "Побутові відходи",
+                        "others": "Інше"
+                    },
+                    "fields": {
+                        "label": "Підпис",
+                        "color": "Колір",
+                        "icon": "Піктограма",
+                        "pattern": "Шаблон розпізнавання",
+                        "pattern_exact": "Точний збіг",
+                        "pattern_exact_description": "Шаблон має повністю збігатися з описом події календаря без урахування регістру.",
+                        "picture_url": "URL зображення",
+                        "picture_url_description": "Якщо задано URL, зображення замінить піктограму. Помістіть файл у /config/www і використайте /local/[filename]."
+                    }
+                }
+            }
+        }
+    },
+    "card": {
+        "not_found": {
+            "title": "Не вибрано календарі",
+            "description": "Виберіть хоча б один календар для роботи TrashCard."
+        },
+        "empty": {
+            "description": "Подій не знайдено. Це повідомлення показується лише під час редагування."
+        },
+        "trash": {
+            "today": "Сьогодні",
+            "tomorrow": "Завтра",
+            "day": "<DAY>",
+            "today_from_till": "Сьогодні\nз <START> до <END>",
+            "tomorrow_from_till": "Завтра\nз <START> до <END>",
+            "day_from_till": "<DAY>\nз <START> до <END>",
+            "daysleft": "Через <DAYS> день",
+            "daysleft_from_till": "Через <DAYS> день\nз <START> до <END>",
+            "daysleft_more": "Через <DAYS> днів",
+            "daysleft_more_from_till": "Через <DAYS> днів\nз <START> до <END>",
+            "daysleftend": "Завершиться через <DAYS> день",
+            "daysleftend_till": "Завершиться через <DAYS> день\nо <END>",
+            "daysleftend_more": "Завершиться через <DAYS> днів",
+            "daysleftend_more_till": "Завершиться через <DAYS> днів\nо <END>",
+            "daysleft_few": "Через <DAYS> дні",
+            "daysleft_few_from_till": "Через <DAYS> дні\nз <START> до <END>",
+            "daysleft_many": "Через <DAYS> днів",
+            "daysleft_many_from_till": "Через <DAYS> днів\nз <START> до <END>",
+            "daysleftend_few": "Завершиться через <DAYS> дні",
+            "daysleftend_few_till": "Завершиться через <DAYS> дні\nо <END>",
+            "daysleftend_many": "Завершиться через <DAYS> днів",
+            "daysleftend_many_till": "Завершиться через <DAYS> днів\nо <END>"
+        }
+    }
+}

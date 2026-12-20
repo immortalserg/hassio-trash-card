@@ -13,7 +13,11 @@
       "today_from_till": "Hoje\nDe <START> a <END>",
       "daysleft_from_till": "em <DAYS> dia\nentre <START> e <END>",
       "tomorrow_from_till": "Amanhã\nentre <START> e <END>",
-      "daysleft_more_from_till": "em <DAYS> dias\nentre <START> e <END>"
+      "daysleft_more_from_till": "em <DAYS> dias\nentre <START> e <END>",
+      "daysleftend": "Termina em <DAYS> dia",
+      "daysleftend_more": "Termina em <DAYS> dias",
+      "daysleftend_till": "Termina em <DAYS> dia\nàs <END>",
+      "daysleftend_more_till": "Termina em <DAYS> dias\nàs <END>"
     },
     "not_found": {
       "title": "Nenhuma entidade definida",
@@ -129,6 +133,19 @@
       "only_all_day_events": {
         "title": "Somente eventos durante todo o dia",
         "helper": "Se você quiser usar apenas entradas para o dia inteiro, ative essa opção; caso contrário, todas as entradas serão usadas."
+      },
+      "day_color_rules": {
+        "title": "Cores por data de coleta",
+        "helper": "A primeira regra correspondente é aplicada. Use cores CSS ou HEX; deixe os campos vazios para manter a aparência original.",
+        "min_days": "Mínimo de dias até a coleta",
+        "max_days": "Máximo de dias até a coleta",
+        "background": "Cor do fundo",
+        "text_color": "Cor do texto",
+        "icon_color": "Cor do ícone"
+      },
+      "language": {
+        "title": "Idioma",
+        "auto": "Idioma do Home Assistant"
       }
     }
   }
