@@ -49,3 +49,27 @@ describe('next collection badge', () => {
     expect(nextCollection([], now)).toEqual([]);
   });
 });
+
+describe('ordered collection badges', () => {
+  const now = new Date(2_026, 11, 20, 12);
+  const paper = item(21, 'Paper');
+  const glass = item(21, 'Glass');
+  const organic = item(22, 'Organic');
+  const waste = item(24, 'Waste');
+  const events = [ waste, paper, organic, glass ];
+
+  it('selects separate events, including events on the same day', () => {
+    expect(nextCollection(events, now, 'second', 'single')).toEqual([ glass ]);
+    expect(nextCollection(events, now, 'third', 'single')).toEqual([ organic ]);
+  });
+
+  it('selects separate calendar dates when grouping by day', () => {
+    expect(nextCollection(events, now, 'first', 'count')).toEqual([ paper, glass ]);
+    expect(nextCollection(events, now, 'second', 'count')).toEqual([ organic ]);
+    expect(nextCollection(events, now, 'third', 'all')).toEqual([ waste ]);
+  });
+
+  it('returns no events for a position beyond the available dates', () => {
+    expect(nextCollection([ paper, glass ], now, 'second', 'all')).toEqual([]);
+  });
+});
