@@ -37,7 +37,7 @@ class Cards extends LitElement implements BaseContainerElement {
     }
 
     if (!this.items || this.items.length === 0) {
-      return html`<trash-card-item-empty .config=${this.config} .hass=${this.hass}/>`;
+      return html`<trash-card-plus-item-empty .config=${this.config} .hass=${this.hass}/>`;
     }
 
     const itemsPerRow = this.config.items_per_row ?? 1;
@@ -50,14 +50,14 @@ class Cards extends LitElement implements BaseContainerElement {
     return html`
         <div style=${cssStyleMap} class="card-container">
           ${this.items.map((item, idx) => html`
-              <trash-card-item-card
+              <trash-card-plus-item-card
                 key=${`card-${idx}-${item.content.uid}`}
                 data-days=${daysTill(new Date(), item.date.start)}
                 .item=${item}
                 .config=${this.config}
                 .hass=${this.hass}
               >
-              </trash-card-item-card>
+              </trash-card-plus-item-card>
             `)}
         </div>
       `;
@@ -71,7 +71,7 @@ class Cards extends LitElement implements BaseContainerElement {
           grid-gap: var(--ha-section-grid-column-gap, 8px);
           grid-columns: auto;
         }
-        trash-card-item-card {
+        trash-card-plus-item-card {
           grid-row: auto / span 1;
         }
       `

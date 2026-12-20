@@ -3,6 +3,8 @@ on:
   push:
     tags:
       - "*.*.*"
+permissions:
+  contents: write
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -19,5 +21,5 @@ jobs:
         with:
             draft: true
             generate_release_notes: true
-            token: ${{ secrets.HASSIO_RELEASE_ACTION }}
+            token: ${{ secrets.GITHUB_TOKEN }}
             files: dist/*.js

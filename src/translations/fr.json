@@ -12,7 +12,7 @@
                     "default": "Date",
                     "counter": "Jours jusqu'à",
                     "weekday": "Jour de la semaine",
-                    "custom" : "Propre format de date"
+                    "custom": "Propre format de date"
                 }
             },
             "day_style_format": {
@@ -66,7 +66,20 @@
             "only_all_day_events": {
                 "title": "Toute la journée",
                 "helper": "Limiter aux évenements 'Toute la journée'. Si désactivé tous les évévemlents seront utilisés."
-            }            
+            },
+            "day_color_rules": {
+                "title": "Couleurs selon la date de collecte",
+                "helper": "La première règle correspondante s’applique. Utilisez des couleurs CSS ou HEX ; les champs vides conservent l’apparence initiale.",
+                "min_days": "Nombre minimum de jours avant la collecte",
+                "max_days": "Nombre maximum de jours avant la collecte",
+                "background": "Couleur du fond",
+                "text_color": "Couleur du texte",
+                "icon_color": "Couleur de l’icône"
+            },
+            "language": {
+                "title": "Langue",
+                "auto": "Langue de Home Assistant"
+            }
         },
         "card": {
             "generic": {
@@ -114,7 +127,7 @@
     "card": {
         "not_found": {
             "title": "Entitées non définies",
-            "description": "Veuillez sélectionner au moins une entité de calendrier pour que TrashCard fonctionne."
+            "description": "Veuillez sélectionner au moins une entité de calendrier pour que TrashCard Plus fonctionne."
         },
         "empty": {
             "description": "Aucun événement trouvé. Ce message n'est visible que pendant l'édition."

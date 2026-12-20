@@ -1,8 +1,8 @@
-# 🗑️ TrashCard
+# 🗑️ TrashCard Plus
 
 [![GitHub Release][releases-shield]][releases]
 [![License][license-shield]](LICENSE)
-[![hacs_badge](https://img.shields.io/badge/HACS-DEFAULT-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
+[![hacs_badge](https://img.shields.io/badge/HACS-CUSTOM-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
 
 ![Project Maintenance][maintenance-shield]
 [![GitHub Activity][commits-shield]][commits]
@@ -18,7 +18,7 @@
 
 ### Never forget garbage collection day again!
 
-TrashCard is a custom Home Assistant card that displays the your current and upcoming trash collection schedule. 
+TrashCard Plus is a custom Home Assistant card that displays your current and upcoming trash collection schedule.
 It uses events contained within the local calendar integration to display the information.
 
 **Features**
@@ -28,10 +28,10 @@ It uses events contained within the local calendar integration to display the in
 
 ## Pre-Requirements
 
-TrashCard requires:
+TrashCard Plus requires:
 - The [Home Assistant calendar integration](https://www.home-assistant.io/integrations/#calendar).
 
-Once you have both of these installed, you can install TashCard either:
+Once you have both of these installed, you can install TrashCard Plus either:
 - Through HACS.
 - Manually.
 
@@ -39,24 +39,24 @@ Once you have both of these installed, you can install TashCard either:
 
 ### HACS
 
-TrashCard is available in [HACS][hacs] (Home Assistant Community Store).
+TrashCard Plus is an independent fork of the [original TrashCard](https://github.com/idaho/hassio-trash-card) by Florian Triebel. It can be installed alongside the original using a separate repository and custom element name. Add it as a custom repository in [HACS][hacs] (Home Assistant Community Store).
 
 1.	Install HACS if you haven’t already.
 2.	Open HACS in Home Assistant.
-3.	Go to the "Frontend" section.
-4.	Click the "+" icon.
-5.	Search for "TrashCard".
+3. Open the menu and choose **Custom repositories**.
+4. Add `https://github.com/immortalserg/hassio-trash-card-plus` with category **Dashboard**.
+5. Find and install **TrashCard Plus** after a release is published.
 
 ### Manual
 
-1. Download the latest [latest release][release-url] of `trashcard.js` from the GitHub repository.
-2. Add `trashcard.js` into your config/www folder.
+1. Download the latest [latest release][release-url] of `trashcard-plus.js` from the GitHub repository.
+2. Add `trashcard-plus.js` into your config/www folder.
 
-You must then add a reference to `trashcard.js` in your Dashboard. There are two methods for doing this:
+You must then add a reference to `trashcard-plus.js` in your Dashboard. There are two methods for doing this:
 
 **Using the UI:** 
 
-- _Settings_ → _Dashboards_ → _More Options icon_ → _Resources_ → _Add Resource_ → Set _Url_ as `/local/trashcard.js` → Set _Resource type_ as `JavaScript Module`.
+- _Settings_ → _Dashboards_ → _More Options icon_ → _Resources_ → _Add Resource_ → Set _Url_ as `/local/trashcard-plus.js` → Set _Resource type_ as `JavaScript Module`.
   
 **Note:** If you do not see the Resources menu, you will need to enable _Advanced Mode_ in your _User Profile_
 
@@ -67,14 +67,14 @@ Add following code to the `lovelace` section in configuration.yaml:
 
       ```yaml
       resources:
-        - url: /local/trashcard.js
+        - url: /local/trashcard-plus.js
           type: module
       ```
 
 ## Usage
 
 ### Create events in your calendar
-In order for TrashCard to display information, your garbage collection schedule needs to be added in the local calendar.
+In order for TrashCard Plus to display information, your garbage collection schedule needs to be added in the local calendar.
 Creating a dedicated “Garbage collection” calendar for this purpose is a good way to keep things organised.
 
 ![image](https://github.com/user-attachments/assets/576d7446-c759-494b-996e-e60afd9210c7)
@@ -87,12 +87,12 @@ Creating a dedicated “Garbage collection” calendar for this purpose is a goo
 
 ## Configuration
 
-The TrashCard cards can be configured using the Dashboard UI editor.
+The TrashCard Plus cards can be configured using the Dashboard UI editor.
 
 ### Add a new card
 1.	In the Dashboard UI, select "Edit Dashboard" in top right corner.
 2.	Click the "+Add Card" button.
-3.	Find the Custom: TrashCard card in the list.
+3.	Find the Custom: TrashCard Plus card in the list.
 4.	Set the entity to the calendar that contains the collection events.
 5.	Configure the display settings of the card using the options.
 
@@ -148,7 +148,7 @@ All the options listed below are available in the lovelace editor, but configuri
 _The red and yellow bins are collected every fortnight on Thursdays. The red and green bins are collected every other fortnight on Thursdays._
 ![image](https://github.com/user-attachments/assets/6d72dce1-f2d4-4c7f-a4af-be42c95068b8)
 
-### Example TrashCard configuration that displays the events shown above
+### Example TrashCard Plus configuration that displays the events shown above
 ![image](https://github.com/user-attachments/assets/a40f01bb-3630-4a89-9eee-ac88bbd0d7e8)
 
 ### Output of the configuration above, using a custom picture instead of an icon
@@ -158,7 +158,7 @@ _The red and yellow bins are collected every fortnight on Thursdays. The red and
 ### Example YAML configuration
 
 ```yaml
-type: custom:trash-card
+type: custom:trash-card-plus
 entities:
   - calendar.mags_abfuhrtermine
 layout: vertical
@@ -224,14 +224,14 @@ pattern:
 <!-- Badges -->
 
 
-[commits-shield]: https://img.shields.io/github/commit-activity/y/idaho/hassio-trash-card.svg?style=for-the-badge
-[commits]: https://github.com/idaho/hassio-trash-card/commits/main
-[license-shield]: https://img.shields.io/github/license/idaho/hassio-trash-card.svg?style=for-the-badge
+[commits-shield]: https://img.shields.io/github/commit-activity/y/immortalserg/hassio-trash-card-plus.svg?style=for-the-badge
+[commits]: https://github.com/immortalserg/hassio-trash-card-plus/commits/main
+[license-shield]: https://img.shields.io/github/license/immortalserg/hassio-trash-card-plus.svg?style=for-the-badge
 [maintenance-shield]: https://img.shields.io/maintenance/yes/2024.svg?style=for-the-badge
-[releases-shield]: https://img.shields.io/github/release/idaho/hassio-trash-card.svg?style=for-the-badge
-[releases]: https://github.com/idaho/hassio-trash-card/releases
-[downloads-badge]: https://img.shields.io/github/downloads/idaho/hassio-trash-card/total?style=for-the-badge
-[build-badge]: https://img.shields.io/github/actions/workflow/status/idaho/hassio-trash-card/build.yml?label=Build&style=for-the-badge
+[releases-shield]: https://img.shields.io/github/release/immortalserg/hassio-trash-card-plus.svg?style=for-the-badge
+[releases]: https://github.com/immortalserg/hassio-trash-card-plus/releases
+[downloads-badge]: https://img.shields.io/github/downloads/immortalserg/hassio-trash-card-plus/total?style=for-the-badge
+[build-badge]: https://img.shields.io/github/actions/workflow/status/immortalserg/hassio-trash-card-plus/build.yml?label=Build&style=for-the-badge
 
 
 
@@ -241,7 +241,7 @@ pattern:
 [home-assitant-theme-docs]: https://www.home-assistant.io/integrations/frontend/#defining-themes
 [hacs]: https://hacs.xyz
 [ui-lovelace-minimalist]: https://ui-lovelace-minimalist.github.io/UI/
-[release-url]: https://github.com/idaho/hassio-trash-card/releases
+[release-url]: https://github.com/immortalserg/hassio-trash-card-plus/releases
 
 
 ### Collection-date colors
@@ -265,3 +265,17 @@ The first matching rule takes priority; missing fields and unmatched items retai
 normal styling. Day zero is today and negative numbers represent past start dates.
 For card-mod, the item host and its internal card/badge expose `data-days`
 (e.g. `ha-card[data-days="2"]`); the existing classes remain available.
+
+
+### Language
+
+By default TrashCard Plus follows the Home Assistant language. Set `language: ru`
+(or choose a language in Appearance) to override only this card. Regional
+variants fall back to their base language; Portuguese supports both
+`pt-PT` and `pt-BR`. French, German, Russian, Luxembourgish, Ukrainian,
+Portuguese, Italian and Spanish include translations for the card and editor.
+Calendar event titles and custom pattern labels are not automatically translated.
+
+### Migrating or using both cards
+
+Keep `type: custom:trash-card` for the upstream card. Use `type: custom:trash-card-plus` for this fork and keep the rest of the configuration. Internal element names are prefixed with `trash-card-plus-`; update any card-mod shadow DOM selectors that refer to them.

@@ -130,7 +130,7 @@ class TrashCardEditor extends LitElement {
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = setupCustomlocalize(this.hass, this.config?.language);
 
     if (this.subElementEditorConfig) {
       const patternSchema = this.subElementEditorConfig.elementConfig?.type === 'others' ?
@@ -162,14 +162,15 @@ class TrashCardEditor extends LitElement {
     }
 
     return html`
-      <trash-card-pattern-editor
+      <trash-card-plus-pattern-editor
+        .language=${this.config?.language}
         .hass=${this.hass}
           .pattern=${this.config!.pattern}
           @delete-pattern-item=${this.deletePatternItem}  
           @create-pattern-item=${this.createPatternItem}  
           @edit-pattern-item=${this.editPatternItem}
           @settings-changed=${this.valueChanged}
-      ></trash-card-pattern-editor>`;
+      ></trash-card-plus-pattern-editor>`;
   }
 
   private goBack (): void {
@@ -214,7 +215,7 @@ class TrashCardEditor extends LitElement {
       return;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = setupCustomlocalize(this.hass, this.config.language);
 
     const config = {
       ...this.config,
@@ -260,7 +261,7 @@ class TrashCardEditor extends LitElement {
     if (!this.hass || !this.config) {
       return nothing;
     }
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = setupCustomlocalize(this.hass, this.config.language);
 
     const schema = this.schema(customLocalize, this.config, this.hass.localize);
 
@@ -289,6 +290,10 @@ class TrashCardEditor extends LitElement {
 
   protected valueChanged (ev: CustomEvent): void {
     const config = { ...ev.detail.value };
+
+    if (config.language === 'auto') {
+      delete config.language;
+    }
 
     if (config.color_mode === 'background') {
       delete config.color_mode;

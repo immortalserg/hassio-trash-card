@@ -75,6 +75,10 @@
                 "background": "Background color",
                 "text_color": "Text color",
                 "icon_color": "Icon color"
+            },
+            "language": {
+                "title": "Language",
+                "auto": "Home Assistant language"
             }
         },
         "card": {
@@ -123,7 +127,7 @@
     "card": {
         "not_found": {
             "title": "No entites defined",
-            "description": "Please select at least one calendar entity to get TrashCard to work."
+            "description": "Please select at least one calendar entity to get TrashCard Plus to work."
         },
         "empty": {
             "description": "Currently no events found. This message is only available during editing."

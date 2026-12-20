@@ -1,0 +1,152 @@
+{
+    "editor": {
+        "form": {
+            "color_picker": {
+                "values": {
+                    "default": "Standardfaarf"
+                }
+            },
+            "day_style": {
+                "title": "Datum vum Evenement uweisen als",
+                "values": {
+                    "default": "Datum",
+                    "counter": "Deeg bis zur Offallofhuelung",
+                    "weekday": "Wochendag",
+                    "custom": "Eegent Datumsformat"
+                }
+            },
+            "day_style_format": {
+                "title": "Eegent Datumsformat",
+                "helper": "Definéiert Äert Datumsformat: dd = Dag mat Null, d = Dag, MM = Mount mat Null, M = Mount, yy = kuerzt Joer, yyyy = laangt Joer."
+            },
+            "card_style": {
+                "title": "Uweisen als",
+                "values": {
+                    "card": "Standardkaart",
+                    "chip": "Kompakt Kaart",
+                    "icon": "Symbol"
+                }
+            },
+            "alignment_style": {
+                "title": "Ausriichtung",
+                "values": {
+                    "left": "Lénks",
+                    "center": "Zentréiert",
+                    "right": "Riets",
+                    "space": "Gläichméisseg verdeelt"
+                }
+            },
+            "color_mode": {
+                "title": "Faarf uwenden op",
+                "values": {
+                    "background": "Hannergrond",
+                    "icon": "Symbol"
+                }
+            },
+            "layout_picker": {
+                "values": {
+                    "default": "Standardlayout",
+                    "vertical": "Vertikale Layout",
+                    "horizontal": "Horizontale Layout"
+                }
+            },
+            "tabs": {
+                "settings": "Astellungen",
+                "appearance": "Ausgesinn",
+                "patterns": "Musteren"
+            },
+            "refresh_rate": {
+                "title": "Aktualiséierungsintervall",
+                "helper": "All N Minutten no Ännerungen am Kalenner sichen"
+            },
+            "location": {
+                "title": "Plaz",
+                "helper": "Evenementer no Plaz filteren; ouni Plaz ginn all Evenementer benotzt."
+            },
+            "only_all_day_events": {
+                "title": "Nëmmen Evenementer fir de ganzen Dag",
+                "helper": "Aktivéiert dës Optioun fir nëmmen Evenementer fir de ganzen Dag unzeweisen."
+            },
+            "day_color_rules": {
+                "title": "Faarwen nom Ofhuelungsdatum",
+                "helper": "Déi éischt passend Reegel gëllt. Benotzt CSS-Faarwen oder HEX; eidel Felder behalen dat ursprénglecht Ausgesinn.",
+                "min_days": "Minimum Deeg bis zur Ofhuelung",
+                "max_days": "Maximum Deeg bis zur Ofhuelung",
+                "background": "Hannergrondfaarf",
+                "text_color": "Textfaarf",
+                "icon_color": "Symbolfaarf"
+            },
+            "language": {
+                "title": "Sprooch",
+                "auto": "Sprooch vum Home Assistant"
+            }
+        },
+        "card": {
+            "generic": {
+                "icon_color": "Symbolfaarf",
+                "layout": "Layout",
+                "fill_container": "Container ausfëllen",
+                "next_days": "Deeg an der Zukunft",
+                "filter_events": "Evenementer no Mustere filteren",
+                "drop_todayevents_from": "Vun wéi enger Auerzäit un Evenementer fir de ganzen Dag verstoppen",
+                "full_size": "Kaart ouni Randofstand",
+                "use_summary": "Titel vum Evenement amplaz vun der Bezeechnung",
+                "hide_time_range": "Auerzäit verstoppen",
+                "event_grouping": "Nëmmen dat nächst Evenement pro Muster uweisen",
+                "icon_size": "Symbolgréisst",
+                "with_label": "Bezeechnung uweisen"
+            },
+            "trash": {
+                "pattern": {
+                    "title": "Muster änneren",
+                    "edit": "Änneren",
+                    "delete": "Läschen",
+                    "create": "Neit Muster erstellen",
+                    "new_custom_label": "Neit Muster",
+                    "type": {
+                        "organic": "Biooffall",
+                        "paper": "Pabeier",
+                        "recycle": "Recyclage",
+                        "waste": "Reschtoffall",
+                        "others": "Aneres"
+                    },
+                    "fields": {
+                        "label": "Bezeechnung",
+                        "color": "Faarf",
+                        "icon": "Symbol",
+                        "pattern": "Sichmuster",
+                        "pattern_exact": "Genee Iwwereestëmmung",
+                        "pattern_exact_description": "D'Muster muss genee mat der Beschreiwung vum Kalennerevenement iwwereestëmmen, onofhängeg vu Grouss- a Klengschreiwung.",
+                        "picture_url": "Bild-URL",
+                        "picture_url_description": "Wann eng URL uginn ass, ersetzt d'Bild d'Symbol. Späichert d'Bild an /config/www a benotzt /local/[filename]."
+                    }
+                }
+            }
+        }
+    },
+    "card": {
+        "not_found": {
+            "title": "Keng Kalennere gewielt",
+            "description": "Wielt op d'mannst ee Kalenner fir TrashCard Plus ze benotzen."
+        },
+        "empty": {
+            "description": "Keng Evenementer fonnt. Dës Meldung gëtt nëmme beim Änneren ugewisen."
+        },
+        "trash": {
+            "today": "Haut",
+            "tomorrow": "Muer",
+            "day": "<DAY>",
+            "today_from_till": "Haut\nvun <START> bis <END>",
+            "tomorrow_from_till": "Muer\nvun <START> bis <END>",
+            "day_from_till": "<DAY>\nvun <START> bis <END>",
+            "daysleft": "An <DAYS> Dag",
+            "daysleft_from_till": "An <DAYS> Dag\nvun <START> bis <END>",
+            "daysleft_more": "An <DAYS> Deeg",
+            "daysleft_more_from_till": "An <DAYS> Deeg\nvun <START> bis <END>",
+            "daysleftend": "Hält an <DAYS> Dag op",
+            "daysleftend_till": "Hält an <DAYS> Dag op\num <END>",
+            "daysleftend_more": "Hält an <DAYS> Deeg op",
+            "daysleftend_more_till": "Hält an <DAYS> Deeg op\num <END>"
+        }
+    }
+}

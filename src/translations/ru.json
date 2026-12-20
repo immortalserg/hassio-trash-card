@@ -1,0 +1,160 @@
+{
+    "editor": {
+        "form": {
+            "color_picker": {
+                "values": {
+                    "default": "Цвет по умолчанию"
+                }
+            },
+            "day_style": {
+                "title": "Отображение даты события",
+                "values": {
+                    "default": "Дата",
+                    "counter": "Дней до вывоза",
+                    "weekday": "День недели",
+                    "custom": "Свой формат даты"
+                }
+            },
+            "day_style_format": {
+                "title": "Свой формат даты",
+                "helper": "Задайте формат даты: dd — день с нулём, d — день, MM — месяц, M — месяц без нуля, yy — год из двух цифр, yyyy — год из четырёх цифр."
+            },
+            "card_style": {
+                "title": "Вид отображения",
+                "values": {
+                    "card": "Обычная карточка",
+                    "chip": "Компактная карточка",
+                    "icon": "Значок"
+                }
+            },
+            "alignment_style": {
+                "title": "Выравнивание",
+                "values": {
+                    "left": "Слева",
+                    "center": "По центру",
+                    "right": "Справа",
+                    "space": "Равномерно"
+                }
+            },
+            "color_mode": {
+                "title": "Применить цвет к",
+                "values": {
+                    "background": "Фону",
+                    "icon": "Значку"
+                }
+            },
+            "layout_picker": {
+                "values": {
+                    "default": "Обычная компоновка",
+                    "vertical": "Вертикальная компоновка",
+                    "horizontal": "Горизонтальная компоновка"
+                }
+            },
+            "tabs": {
+                "settings": "Настройки",
+                "appearance": "Внешний вид",
+                "patterns": "Шаблоны"
+            },
+            "refresh_rate": {
+                "title": "Интервал обновления",
+                "helper": "Проверять изменения в календаре каждые N минут"
+            },
+            "location": {
+                "title": "Местоположение",
+                "helper": "Фильтр событий по местоположению; если не задано, используются все события."
+            },
+            "only_all_day_events": {
+                "title": "Только события на весь день",
+                "helper": "Включите, чтобы показывать только события на весь день."
+            },
+            "day_color_rules": {
+                "title": "Цвета по дате вывоза",
+                "helper": "Применяется первое подходящее правило. Используйте CSS-цвета или HEX; пустые поля сохраняют исходное оформление.",
+                "min_days": "Минимум дней до вывоза",
+                "max_days": "Максимум дней до вывоза",
+                "background": "Цвет фона",
+                "text_color": "Цвет текста",
+                "icon_color": "Цвет значка"
+            },
+            "language": {
+                "title": "Язык",
+                "auto": "Язык Home Assistant"
+            }
+        },
+        "card": {
+            "generic": {
+                "icon_color": "Цвет значка",
+                "layout": "Компоновка",
+                "fill_container": "Заполнить контейнер",
+                "next_days": "Дней вперёд",
+                "filter_events": "Фильтровать события по шаблонам",
+                "drop_todayevents_from": "С какого времени скрывать события на весь день",
+                "full_size": "Карточка без отступов",
+                "use_summary": "Название события вместо подписи",
+                "hide_time_range": "Скрыть время",
+                "event_grouping": "Показывать только ближайшее событие каждого шаблона",
+                "icon_size": "Размер значка",
+                "with_label": "Показывать подпись"
+            },
+            "trash": {
+                "pattern": {
+                    "title": "Редактировать шаблон",
+                    "edit": "Редактировать",
+                    "delete": "Удалить",
+                    "create": "Создать шаблон",
+                    "new_custom_label": "Новый шаблон",
+                    "type": {
+                        "organic": "Биоотходы",
+                        "paper": "Бумага",
+                        "recycle": "Вторсырьё",
+                        "waste": "Бытовые отходы",
+                        "others": "Прочее"
+                    },
+                    "fields": {
+                        "label": "Подпись",
+                        "color": "Цвет",
+                        "icon": "Значок",
+                        "pattern": "Шаблон распознавания",
+                        "pattern_exact": "Точное совпадение",
+                        "pattern_exact_description": "Шаблон должен полностью совпадать с описанием события календаря без учёта регистра.",
+                        "picture_url": "URL изображения",
+                        "picture_url_description": "При указании URL изображение заменяет значок. Поместите файл в /config/www и укажите /local/[filename]."
+                    }
+                }
+            }
+        }
+    },
+    "card": {
+        "not_found": {
+            "title": "Не выбраны календари",
+            "description": "Выберите хотя бы один календарь для работы TrashCard Plus."
+        },
+        "empty": {
+            "description": "События не найдены. Это сообщение показывается только при редактировании."
+        },
+        "trash": {
+            "today": "Сегодня",
+            "tomorrow": "Завтра",
+            "day": "<DAY>",
+            "today_from_till": "Сегодня\nс <START> до <END>",
+            "tomorrow_from_till": "Завтра\nс <START> до <END>",
+            "day_from_till": "<DAY>\nс <START> до <END>",
+            "daysleft": "Через <DAYS> день",
+            "daysleft_from_till": "Через <DAYS> день\nс <START> до <END>",
+            "daysleft_more": "Через <DAYS> дней",
+            "daysleft_more_from_till": "Через <DAYS> дней\nс <START> до <END>",
+            "daysleftend": "Завершится через <DAYS> день",
+            "daysleftend_till": "Завершится через <DAYS> день\nв <END>",
+            "daysleftend_more": "Завершится через <DAYS> дней",
+            "daysleftend_more_till": "Завершится через <DAYS> дней\nв <END>",
+            "daysleft_few": "Через <DAYS> дня",
+            "daysleft_few_from_till": "Через <DAYS> дня\nс <START> до <END>",
+            "daysleft_many": "Через <DAYS> дней",
+            "daysleft_many_from_till": "Через <DAYS> дней\nс <START> до <END>",
+            "daysleftend_few": "Завершится через <DAYS> дня",
+            "daysleftend_few_till": "Завершится через <DAYS> дня\nв <END>",
+            "daysleftend_many": "Завершится через <DAYS> дней",
+            "daysleftend_many_till": "Завершится через <DAYS> дней\nв <END>"
+        }
+    }
+}

@@ -29,8 +29,8 @@ declare global {
 
 registerCustomCard({
   type: TRASH_CARD_NAME,
-  name: 'TrashCard',
-  description: 'TrashCard - indicates what type of trash will be picked up next based on your calendar entries 🗑️'
+  name: 'TrashCard Plus',
+  description: 'TrashCard Plus - indicates what type of trash will be picked up next based on your calendar entries 🗑️'
 });
 
 const configDefaults = {
@@ -205,24 +205,24 @@ export class TrashCard extends LitElement {
     const cardStyle = this.config.card_style;
 
     if (cardStyle === 'chip') {
-      return html`<trash-card-chips-container 
+      return html`<trash-card-plus-chips-container
         .config=${this.config} 
         .items=${this.currentItems} 
         .hass=${this.hass}
-      ></trash-card-chips-container>`;
+      ></trash-card-plus-chips-container>`;
     }
     if (cardStyle === 'icon') {
-      return html`<trash-card-icons-container 
+      return html`<trash-card-plus-icons-container
         .config=${this.config} 
         .items=${this.currentItems} 
         .hass=${this.hass}
-      ></trash-card-icons-container>`;
+      ></trash-card-plus-icons-container>`;
     }
 
-    return html`<trash-card-cards-container 
+    return html`<trash-card-plus-cards-container
       .config=${this.config} 
       .items=${this.currentItems} 
       .hass=${this.hass}
-    ></trash-card-cards-container>`;
+    ></trash-card-plus-cards-container>`;
   }
 }
