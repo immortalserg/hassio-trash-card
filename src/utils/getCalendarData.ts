@@ -54,9 +54,13 @@ const getCalendarData = async (
     debuggerInstance.log(`location filtering`, config.location);
   }
 
+  const pattern = config.pattern?.some(entry => entry.type === 'others') ?
+    config.pattern :
+    [ ...config.pattern ?? [], { type: 'others' as const, icon: 'mdi:trash-can-outline', color: 'grey' }];
+
   const activeEvents = findActiveEvents(normalisedEvents, {
     config: {
-      pattern: config.pattern!,
+      pattern,
       // eslint-disable-next-line @typescript-eslint/naming-convention
       filter_events: config.filter_events,
       // eslint-disable-next-line @typescript-eslint/naming-convention
@@ -71,7 +75,7 @@ const getCalendarData = async (
   debuggerInstance.log(`activeElements`, activeEvents);
 
   const eventItems = eventsToItems(activeEvents, {
-    pattern: config.pattern!,
+    pattern,
     useSummary: Boolean(config.use_summary)
   });
 
@@ -79,7 +83,7 @@ const getCalendarData = async (
 
   return !config.event_grouping ?
     eventItems :
-    filterDuplicatedItems(eventItems);
+    filterDuplicatedItems(eventItems, config);
 };
 
 export {

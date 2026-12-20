@@ -1,3 +1,4 @@
+import { filterDuplicatedItems } from './filterDuplicatedItems';
 import { localizeBadgeWaste } from './badgeWasteTypes';
 
 import type { CalendarItem } from './calendarItem';
@@ -35,5 +36,33 @@ describe('automatic badge waste classification', () => {
     expect(localizeBadgeWaste(unknown, config, 'ru')).toBe(unknown);
     expect(localizeBadgeWaste(item('Verre'), { ...config, use_summary: true }, 'ru').label).toBe('Verre');
     expect(localizeBadgeWaste(item('Verre'), config, 'de-DE').label).toBe('Glas');
+  });
+});
+
+describe('automatic categories in collection cards', () => {
+  const cardConfig: TrashCardConfig = { type: 'custom:trash-card-plus', layout: 'default' };
+
+  it('keeps different categories on the same day and groups recurring collections', () => {
+    const paper = item('Papier/Carton');
+    const glass = item('Verre');
+    const nextPaper = item('Papier');
+    const sameRecurrence = '2026-12-21';
+
+    const events = [ paper, glass, nextPaper ].map(event => ({
+      ...event,
+      content: { ...event.content, recurrence_id: sameRecurrence }
+    }));
+
+    expect(filterDuplicatedItems(events, cardConfig)).toEqual(events.slice(0, 2));
+    expect(filterDuplicatedItems(events, cardConfig).map(event => localizeBadgeWaste(event, cardConfig, 'ru').label)).
+      toEqual([ 'Бумага и картон', 'Стекло' ]);
+  });
+
+  it('preserves explicit fallback labels and custom patterns', () => {
+    const source = item('Verre');
+    const configured = { ...cardConfig, pattern: [{ type: 'others' as const, label: 'My fallback', icon: 'mdi:star' }]};
+
+    expect(localizeBadgeWaste(source, configured, 'ru')).toBe(source);
+    expect(localizeBadgeWaste({ ...source, type: 'custom-0', label: 'Custom glass' }, cardConfig, 'ru').label).toBe('Custom glass');
   });
 });

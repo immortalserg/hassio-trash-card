@@ -30,13 +30,18 @@ const labels: Record<string, WasteLabels> = {
 const normalise = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036F]/gu, '').toLowerCase();
 
 // Explicit pattern matches and configured fallback labels remain authoritative.
-const localizeBadgeWaste = (item: CalendarItem, config: TrashCardConfig, locale: string): CalendarItem => {
+const getAutoWasteCategory = (item: CalendarItem, config: TrashCardConfig) => {
   if (item.type !== 'others' || config.pattern?.some(pattern => pattern.type === 'others' && pattern.label)) {
-    return item;
+    return;
   }
 
   const summary = normalise(item.content.summary);
-  const category = categories.find(entry => entry.words.some(word => summary.includes(normalise(word))));
+
+  return categories.find(entry => entry.words.some(word => summary.includes(normalise(word))));
+};
+
+const localizeBadgeWaste = (item: CalendarItem, config: TrashCardConfig, locale: string): CalendarItem => {
+  const category = getAutoWasteCategory(item, config);
 
   if (!category) {
     return item;
@@ -53,4 +58,4 @@ const localizeBadgeWaste = (item: CalendarItem, config: TrashCardConfig, locale:
   };
 };
 
-export { localizeBadgeWaste };
+export { getAutoWasteCategory, localizeBadgeWaste };

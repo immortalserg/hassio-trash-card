@@ -9,6 +9,8 @@ import { getCalendarData } from '../../utils/getCalendarData';
 import { getTimeZoneOffset } from '../../utils/getTimeZoneOffset';
 import { fireEvent } from '../../utils/fireEvent';
 import { hasEntities } from '../../utils/hasEntities';
+import { getCardLocale } from '../../localize';
+import { localizeBadgeWaste } from '../../utils/badgeWasteTypes';
 
 import './container';
 import './items/empty';
@@ -158,20 +160,20 @@ export class TrashCard extends LitElement {
       this.fetchCurrentTrashData();
     }
 
-    if (changedProps.has('preview')) {
+    if (changedProps.has('preview') || changedProps.has('config')) {
       return true;
     }
 
     if (changedProps.has('hass') || changedProps.has('_hass')) {
-      const { language, themes } = changedProps.get('_hass');
+      const oldHass = changedProps.get('_hass') as HomeAssistant | undefined;
 
-      if (language !== this.hass?.language) {
+      if (!oldHass || getCardLocale(oldHass) !== getCardLocale(this.hass)) {
         return true;
       }
-      if (themes.theme !== this.hass?.themes.theme) {
+      if (oldHass.themes.theme !== this.hass?.themes.theme) {
         return true;
       }
-      if (themes.darkMode !== this.hass?.themes.darkMode) {
+      if (oldHass.themes.darkMode !== this.hass.themes.darkMode) {
         return true;
       }
 
@@ -198,31 +200,36 @@ export class TrashCard extends LitElement {
   }
 
   protected render () {
-    if (!this.config || !this.hass) {
+    // eslint-disable-next-line @typescript-eslint/no-this-alias
+    const { config, hass, currentItems } = this;
+
+    if (!config || !hass) {
       return nothing;
     }
 
-    const cardStyle = this.config.card_style;
+    const cardStyle = config.card_style;
+    const locale = getCardLocale(hass, config.language);
+    const items = currentItems?.map(item => localizeBadgeWaste(item, config, locale));
 
     if (cardStyle === 'chip') {
       return html`<trash-card-plus-chips-container
-        .config=${this.config} 
-        .items=${this.currentItems} 
-        .hass=${this.hass}
+        .config=${config} 
+        .items=${items} 
+        .hass=${hass}
       ></trash-card-plus-chips-container>`;
     }
     if (cardStyle === 'icon') {
       return html`<trash-card-plus-icons-container
-        .config=${this.config} 
-        .items=${this.currentItems} 
-        .hass=${this.hass}
+        .config=${config} 
+        .items=${items} 
+        .hass=${hass}
       ></trash-card-plus-icons-container>`;
     }
 
     return html`<trash-card-plus-cards-container
-      .config=${this.config} 
-      .items=${this.currentItems} 
-      .hass=${this.hass}
+      .config=${config} 
+      .items=${items} 
+      .hass=${hass}
     ></trash-card-plus-cards-container>`;
   }
 }
