@@ -28,13 +28,13 @@
         }
       },
       "alignment_style": {
-          "title": "Allineamento",
-          "values": {
-              "left": "sinistra",
-              "center": "centrato",
-              "right": "diritto",
-              "space": "distanziato"
-          }
+        "title": "Allineamento",
+        "values": {
+          "left": "sinistra",
+          "center": "centrato",
+          "right": "diritto",
+          "space": "distanziato"
+        }
       },
       "color_mode": {
         "title": "Applicare il colore a",
@@ -60,8 +60,25 @@
         "helper": "Controlla le modifiche al calendario ogni x minuti."
       },
       "location": {
-         "title": "Posizione",
-         "helper": "Filtra gli eventi in base a una determinata posizione; se non viene indicato nulla, vengono utilizzati tutti."
+        "title": "Posizione",
+        "helper": "Filtra gli eventi in base a una determinata posizione; se non viene indicato nulla, vengono utilizzati tutti."
+      },
+      "day_color_rules": {
+        "title": "Colori in base alla data di raccolta",
+        "helper": "Si applica la prima regola corrispondente. Usa colori CSS o HEX; lascia i campi vuoti per mantenere l’aspetto originale.",
+        "min_days": "Giorni minimi alla raccolta",
+        "max_days": "Giorni massimi alla raccolta",
+        "background": "Colore dello sfondo",
+        "text_color": "Colore del testo",
+        "icon_color": "Colore dell’icona"
+      },
+      "only_all_day_events": {
+        "title": "Solo eventi di giornata intera",
+        "helper": "Mostra solo gli eventi che durano tutto il giorno."
+      },
+      "language": {
+        "title": "Lingua",
+        "auto": "Lingua di Home Assistant"
       }
     },
     "card": {
@@ -110,7 +127,7 @@
   "card": {
     "not_found": {
       "title": "Entità non trovata",
-      "description": "Per far funzionare TrashCard, selezionare almeno un'entità di calendario."
+      "description": "Per far funzionare TrashCard Plus, selezionare almeno un'entità di calendario."
     },
     "empty": {
       "description": "Al momento non è stato trovato alcun evento. Questo messaggio è disponibile solo durante la modifica."
@@ -122,10 +139,14 @@
       "today_from_till": "Oggi\nda <START> a <END>",
       "tomorrow_from_till": "Domani\ntra <START> e <END>",
       "day_from_till": "<DAY>\ntra <START> e <END>",
-      "daysleft": "tra <DAYS> giorni",
+      "daysleft": "Tra <DAYS> giorno",
       "daysleft_more": "tra <DAYS> giorni",
-      "daysleft_from_till": "tra <DAYS> giorni\ntra <START> e <END>",
-      "daysleft_more_from_till": "tra <DAYS> giorni\ntra <START> e <END>"
+      "daysleft_from_till": "Tra <DAYS> giorno\ntra <START> e <END>",
+      "daysleft_more_from_till": "tra <DAYS> giorni\ntra <START> e <END>",
+      "daysleftend": "Termina tra <DAYS> giorno",
+      "daysleftend_more": "Termina tra <DAYS> giorni",
+      "daysleftend_till": "Termina tra <DAYS> giorno\nalle <END>",
+      "daysleftend_more_till": "Termina tra <DAYS> giorni\nalle <END>"
     }
   }
 }

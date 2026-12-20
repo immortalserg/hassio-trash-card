@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { customElement, property, state } from 'lit/decorators.js';
 import { TRASH_CARD_NAME } from '../const';
+import { daysTill } from '../../../utils/daysTill';
 
 import '../items/icon';
 
@@ -36,7 +37,7 @@ class Icons extends LitElement implements BaseContainerElement {
     }
 
     if (!this.items || this.items.length === 0) {
-      return html`<trash-card-item-empty .config=${this.config} .hass=${this.hass}/>`;
+      return html`<trash-card-plus-item-empty .config=${this.config} .hass=${this.hass}/>`;
     }
 
     const itemsPerRow = this.items.length;
@@ -49,13 +50,14 @@ class Icons extends LitElement implements BaseContainerElement {
     return html`
         <div style=${cssStyleMap} class="icons-container">
           ${this.items.map((item, idx) => html`
-              <trash-card-icon-card
+              <trash-card-plus-icon-card
                 key=${`card-${idx}-${item.content.uid}`}
+                data-days=${daysTill(new Date(), item.date.start)}
                 .item=${{ ...item, nextEvent: idx === 0 }}
                 .config=${this.config}
                 .hass=${this.hass}
               >
-              </trash-card-icon-card>
+              </trash-card-plus-icon-card>
             `)}
         </div>
       `;
@@ -68,7 +70,7 @@ class Icons extends LitElement implements BaseContainerElement {
           display: grid;
           grid-gap: var(--ha-section-grid-column-gap, 8px);
         }
-        trash-card-icon-card {
+        trash-card-plus-icon-card {
           grid-row: auto / span 1;
         }
       `

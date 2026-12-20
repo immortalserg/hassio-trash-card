@@ -7,6 +7,7 @@ import { defaultHaCardStyle } from '../../../utils/defaultHaCardStyle';
 import { getColoredStyle } from '../../../utils/getColoredStyle';
 import { BaseItemElement } from './BaseItemElement';
 import { daysTill } from '../../../utils/daysTill';
+import { getDayColorStyle } from '../../../utils/getDayColorStyle';
 import { classMap } from 'lit/directives/class-map.js';
 
 @customElement(`${TRASH_CARD_NAME}-item-card`)
@@ -19,19 +20,23 @@ class ItemCard extends BaseItemElement {
     // eslint-disable-next-line prefer-destructuring
     const item = this.item;
 
-    const { color_mode, hide_time_range, day_style, layout, with_label, day_style_format } = this.config;
+    const { language, day_color_rules, color_mode, hide_time_range, day_style, layout, with_label, day_style_format } = this.config;
 
     const { label, date } = item;
 
+    const daysUntil = daysTill(new Date(), date.start);
+
     const style = {
-      ...getColoredStyle(color_mode, item, this.parentElement, this.hass.themes.darkMode)
+      ...getColoredStyle(color_mode, item, this.parentElement, this.hass.themes.darkMode),
+      ...getDayColorStyle(day_color_rules, daysUntil)
     };
 
-    const content = getDateString(item, hide_time_range ?? false, day_style, day_style_format, this.hass);
+    const content = getDateString(item, hide_time_range ?? false, day_style, day_style_format, this.hass, language);
 
-    const daysTillToday = Math.abs(daysTill(new Date(), date.start));
+    const daysTillToday = Math.abs(daysUntil);
 
     const cssClasses = {
+      [`days-${daysUntil}`]: true,
       today: daysTillToday === 0,
       tomorrow: daysTillToday === 1,
       another: daysTillToday > 1
@@ -42,7 +47,7 @@ class ItemCard extends BaseItemElement {
     const contentClasses = { vertical: layout === 'vertical' };
 
     return html`
-      <ha-card style=${styleMap(style)} class=${classMap(cssClasses)}>
+      <ha-card style=${styleMap(style)} class=${classMap(cssClasses)} data-days=${daysUntil}>
         <div class="background" aria-labelledby="info" ></div>
         <div class="container">
           <div class="content ${classMap(contentClasses)}" >

@@ -58,6 +58,27 @@
             "refresh_rate": {
                 "title": "Aktualisierungsintervall",
                 "helper": "Prüfung aller x Minuten auf Änderungen im Kalender."
+            },
+            "day_color_rules": {
+                "title": "Farben nach Abholtermin",
+                "helper": "Die erste passende Regel gilt. CSS-Farben oder HEX verwenden; leere Felder behalten die ursprüngliche Darstellung.",
+                "min_days": "Mindestanzahl Tage bis zur Abholung",
+                "max_days": "Höchstanzahl Tage bis zur Abholung",
+                "background": "Hintergrundfarbe",
+                "text_color": "Textfarbe",
+                "icon_color": "Symbolfarbe"
+            },
+            "location": {
+                "title": "Ort",
+                "helper": "Ereignisse nach Ort filtern; ohne Angabe werden alle Ereignisse verwendet."
+            },
+            "only_all_day_events": {
+                "title": "Nur ganztägige Ereignisse",
+                "helper": "Nur ganztägige Kalendereinträge anzeigen."
+            },
+            "language": {
+                "title": "Sprache",
+                "auto": "Sprache von Home Assistant"
             }
         },
         "card": {
@@ -95,14 +116,19 @@
                         "icon": "Symbol",
                         "pattern": "Mustererkennung (z.B. Rest für Restmüll)",
                         "picture_url": "Bild-URL",
-                        "picture_url_description": "Wenn eine Bild-URL angegeben wird, wird das entsprechende Bild anstelle des Icons angezeigt. Lege dazu einfach ein Bild in dem `/config/www` Ordner ab und verwende `/local/[Dateiname]`."
+                        "picture_url_description": "Wenn eine Bild-URL angegeben wird, wird das entsprechende Bild anstelle des Icons angezeigt. Lege dazu einfach ein Bild in dem `/config/www` Ordner ab und verwende `/local/[Dateiname]`.",
+                        "pattern_exact": "Exakte Übereinstimmung",
+                        "pattern_exact_description": "Das Muster muss genau der Beschreibung des Kalenderereignisses entsprechen. Groß- und Kleinschreibung wird ignoriert."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Entität nicht gefunden",
+        "not_found": {
+            "title": "Keine Kalender ausgewählt",
+            "description": "Bitte mindestens einen Kalender für TrashCard Plus auswählen."
+        },
         "trash": {
             "today": "Heute",
             "tomorrow": "Morgen",
@@ -117,6 +143,10 @@
             "daysleftend": "endet in <DAYS> Tag",
             "daysleftend_more": "endet in <DAYS> Tagen",
             "daysleftend_till": "endet in <DAYS> Tag\num <END> Uhr",
-            "daysleftend_more_till": "endet in <DAYS> Tagen\num <END> Uhr"        }
+            "daysleftend_more_till": "endet in <DAYS> Tagen\num <END> Uhr"
+        },
+        "empty": {
+            "description": "Keine Ereignisse gefunden. Diese Nachricht erscheint nur beim Bearbeiten."
+        }
     }
 }

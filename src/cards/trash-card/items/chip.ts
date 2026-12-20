@@ -7,6 +7,7 @@ import { getColoredStyle } from '../../../utils/getColoredStyle';
 import { BaseItemElement } from './BaseItemElement';
 import { classMap } from 'lit/directives/class-map.js';
 import { daysTill } from '../../../utils/daysTill';
+import { getDayColorStyle } from '../../../utils/getDayColorStyle';
 
 @customElement(`${TRASH_CARD_NAME}-item-chip`)
 class ItemChip extends BaseItemElement {
@@ -18,17 +19,21 @@ class ItemChip extends BaseItemElement {
     // eslint-disable-next-line prefer-destructuring
     const item = this.item;
 
-    const { color_mode, hide_time_range, day_style, day_style_format, with_label } = this.config;
+    const { language, day_color_rules, color_mode, hide_time_range, day_style, day_style_format, with_label } = this.config;
+
+    const daysUntil = daysTill(new Date(), item.date.start);
 
     const style = {
-      ...getColoredStyle(color_mode, item, this.parentElement, this.hass.themes.darkMode)
+      ...getColoredStyle(color_mode, item, this.parentElement, this.hass.themes.darkMode),
+      ...getDayColorStyle(day_color_rules, daysUntil)
     };
 
-    const content = getDateString(item, hide_time_range ?? false, day_style, day_style_format, this.hass);
+    const content = getDateString(item, hide_time_range ?? false, day_style, day_style_format, this.hass, language);
 
-    const daysTillToday = Math.abs(daysTill(new Date(), item.date.start));
+    const daysTillToday = Math.abs(daysUntil);
 
     const cssClasses = {
+      [`days-${daysUntil}`]: true,
       today: daysTillToday === 0,
       tomorrow: daysTillToday === 1,
       another: daysTillToday > 1
@@ -50,7 +55,7 @@ class ItemChip extends BaseItemElement {
         .config=${badgeConfig}
         .imageStyle=${'square'}
         style=${styleMap(style)}
-        class=${classMap(cssClasses)}
+        class=${classMap(cssClasses)} data-days=${daysUntil}
         .iconOnly=${!with_label && !content}
         .label=${with_label ? item.label : nothing}
       >

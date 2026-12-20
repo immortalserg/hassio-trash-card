@@ -114,7 +114,7 @@
     "card": {
         "not_found": {
             "title": "nejsou definovány žádné entity",
-            "description": "Vyberte prosím alespoň jednu entitu kalendáře, aby TrashCard fungovala."
+            "description": "Vyberte prosím alespoň jednu entitu kalendáře, aby TrashCard Plus fungovala."
         },
         "empty": {
             "description": "Momentálně nebyly nalezeny žádné události. Tato zpráva je dostupná pouze během úprav."

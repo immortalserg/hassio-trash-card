@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { defaultHaCardStyle } from '../../../utils/defaultHaCardStyle';
 import { customElement, property, state } from 'lit/decorators.js';
 import { TRASH_CARD_NAME } from '../const';
+import { daysTill } from '../../../utils/daysTill';
 import { classMap } from 'lit/directives/class-map.js';
 
 import '../items/chip';
@@ -37,7 +38,7 @@ class Chips extends LitElement implements BaseContainerElement {
     }
 
     if (!this.items || this.items.length === 0) {
-      return html`<trash-card-item-empty .config=${this.config} .hass=${this.hass}/>`;
+      return html`<trash-card-plus-item-empty .config=${this.config} .hass=${this.hass}/>`;
     }
 
     const cssClasses = {
@@ -54,13 +55,14 @@ class Chips extends LitElement implements BaseContainerElement {
     return html`
       <div class=${classMap(cssClasses)}>
         ${this.items.map((item, idx) => html`
-          <trash-card-item-chip
+          <trash-card-plus-item-chip
             key=${`card-${idx}-${item.content.uid}`}
+                data-days=${daysTill(new Date(), item.date.start)}
             .item=${item}
             .config=${this.config}
             .hass=${this.hass}
           >
-          </trash-card-item-card>
+          </trash-card-plus-item-chip>
         `)}
     </div>
   `;

@@ -66,7 +66,16 @@ interface EntitySelector {
   };
 }
 
+interface ObjectSelector {
+  object: {
+    multiple?: boolean;
+    label_field?: string;
+    fields: Record<string, { label: string; selector: NumberSelector | StringSelector; required?: boolean }>;
+  };
+}
+
 type Selector =
+  ObjectSelector |
   EntitySelector |
   StringSelector |
   TimeSelector |

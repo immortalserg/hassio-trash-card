@@ -6,6 +6,7 @@ import { TRASH_CARD_NAME } from '../const';
 import { defaultHaCardStyle } from '../../../utils/defaultHaCardStyle';
 import { getColoredStyle } from '../../../utils/getColoredStyle';
 import { daysTill } from '../../../utils/daysTill';
+import { getDayColorStyle } from '../../../utils/getDayColorStyle';
 import { BaseItemElement } from './BaseItemElement';
 
 @customElement(`${TRASH_CARD_NAME}-icon-card`)
@@ -18,17 +19,21 @@ class IconCard extends BaseItemElement<{ nextEvent: boolean }> {
     // eslint-disable-next-line prefer-destructuring
     const item = this.item;
 
+    const daysUntil = daysTill(new Date(), item.date.start);
+
     const style = {
       ...getColoredStyle([ 'icon', 'badge' ], item, this.parentElement, this.hass.themes.darkMode),
+      ...getDayColorStyle(this.config.day_color_rules, daysUntil),
       // eslint-disable-next-line @typescript-eslint/naming-convention
       '--mdc-icon-size': `${this.config.icon_size ?? 40}px`,
       // eslint-disable-next-line @typescript-eslint/naming-convention
       '--trash-card-icon-size': `${this.config.icon_size ?? 40}px`
     };
 
-    const daysTillToday = Math.abs(daysTill(new Date(), item.date.start));
+    const daysTillToday = Math.abs(daysUntil);
 
     const cssClasses = {
+      [`days-${daysUntil}`]: true,
       today: daysTillToday === 0,
       tomorrow: daysTillToday === 1,
       another: daysTillToday > 1,
@@ -41,7 +46,7 @@ class IconCard extends BaseItemElement<{ nextEvent: boolean }> {
     this.withBackground = true;
 
     return html`
-      <ha-card style=${styleMap(style)} class=${classMap(cssClasses)}>
+      <ha-card style=${styleMap(style)} class=${classMap(cssClasses)} data-days=${daysUntil}>
           <div class="container">
           <div class="content">
           <div class="icon-container">
@@ -71,6 +76,9 @@ class IconCard extends BaseItemElement<{ nextEvent: boolean }> {
         .content {
           justify-content: space-around;
           display: flex;
+        }
+        ha-icon {
+          color: var(--trash-card-day-icon-color, inherit);
         }
         .icon-container {
           margin-bottom: 5px;

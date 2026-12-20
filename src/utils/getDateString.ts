@@ -1,4 +1,4 @@
-import setupCustomlocalize from '../localize';
+import setupCustomlocalize, { getCardLocale } from '../localize';
 import { getDayFromDate } from './getDayFromDate';
 import { daysTill } from './daysTill';
 import { DateTime } from 'luxon';
@@ -27,13 +27,15 @@ const getDateString = (
   excludeTime?: boolean,
   dayStyle?: TrashCardConfig['day_style'],
   dayStyleFormat?: TrashCardConfig['day_style_format'],
-  hass?: HomeAssistant
+  hass?: HomeAssistant,
+  languageOverride?: string
 ): string => {
   if (!hass) {
     return '';
   }
 
-  const customLocalize = setupCustomlocalize(hass);
+  const locale = getCardLocale(hass, languageOverride);
+  const customLocalize = setupCustomlocalize(hass, languageOverride);
 
   const today = new Date();
   const tomorrow = new Date();
@@ -46,14 +48,14 @@ const getDateString = (
   const stateDay = getDayFromDate(item.date.start);
 
   const startTime = !item.isWholeDayEvent ?
-    item.date.start.toLocaleTimeString(hass.language, {
+    item.date.start.toLocaleTimeString(locale, {
       hour: 'numeric',
       minute: 'numeric'
     }) :
     undefined;
 
   const endTime = !item.isWholeDayEvent ?
-    item.date.end.toLocaleTimeString(hass.language, {
+    item.date.end.toLocaleTimeString(locale, {
       hour: 'numeric',
       minute: 'numeric'
     }) :
@@ -64,32 +66,42 @@ const getDateString = (
   }
 
   if (dayStyle === 'counter') {
+    const pluralSuffix = (days: number) => {
+      if ([ 'ru', 'uk' ].includes(locale.split('-')[0])) {
+        const category = new Intl.PluralRules(locale).select(days);
+
+        return category === 'one' ? '' : `_${category}`;
+      }
+
+      return days === 1 ? '' : '_more';
+    };
+
     const daysToStart = daysTill(new Date(), item.date.start);
 
     if (daysToStart > 0) {
       const daysLeft = daysToStart;
 
-      return `${customLocalize(`card.trash.daysleft${daysLeft > 1 ? '_more' : ''}${startTime && !excludeTime ? '_from_till' : ''}`).replace('<DAYS>', `${daysLeft}`).replace('<START>', startTime ?? '').replace('<END>', endTime ?? '')}`;
+      return `${customLocalize(`card.trash.daysleft${pluralSuffix(daysLeft)}${startTime && !excludeTime ? '_from_till' : ''}`).replace('<DAYS>', `${daysLeft}`).replace('<START>', startTime ?? '').replace('<END>', endTime ?? '')}`;
     }
     const daysToEnd = daysTill(new Date(), item.date.end);
 
-    return `${customLocalize(`card.trash.daysleftend${daysToEnd > 1 ? '_more' : ''}${startTime && !excludeTime ? '_till' : ''}`).replace('<DAYS>', `${daysToEnd}`).replace('<END>', endTime ?? '')}`;
+    return `${customLocalize(`card.trash.daysleftend${pluralSuffix(daysToEnd)}${startTime && !excludeTime ? '_till' : ''}`).replace('<DAYS>', `${daysToEnd}`).replace('<END>', endTime ?? '')}`;
   }
 
   if (dayStyle === 'weekday') {
-    return item.date.start.toLocaleDateString(hass.language, {
+    return item.date.start.toLocaleDateString(locale, {
       weekday: 'long'
     });
   }
 
   const day = dayStyle !== 'custom' ?
-    item.date.start.toLocaleDateString(hass.language, {
+    item.date.start.toLocaleDateString(locale, {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
       day: 'numeric'
     }) :
-    format(item.date.start, dayStyleFormat ?? 'dd.mm.YYYY', hass.language);
+    format(item.date.start, dayStyleFormat ?? 'dd.mm.YYYY', locale);
 
   return getTimeString(customLocalize, 'day', day, startTime, endTime, excludeTime, false);
 };

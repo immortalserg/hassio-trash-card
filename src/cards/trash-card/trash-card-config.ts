@@ -40,7 +40,17 @@ const COLORMODES = [
   'icon'
 ] as const;
 
+interface DayColorRule {
+  min_days: number;
+  max_days: number;
+  background?: string;
+  text_color?: string;
+  icon_color?: string;
+}
+
 interface TrashCardConfig {
+  language?: string;
+  day_color_rules?: DayColorRule[];
   entities?: string[];
   pattern?: ItemSettings[];
   location?: string;
@@ -74,6 +84,14 @@ interface TrashCardConfig {
 const entityCardConfigStruct = assign(
   defaultConfigStruct,
   object({
+    language: optional(string()),
+    day_color_rules: optional(array(object({
+      min_days: integer(),
+      max_days: integer(),
+      background: optional(string()),
+      text_color: optional(string()),
+      icon_color: optional(string())
+    }))),
     entities: optional(array(string())),
     name: optional(string()),
     location: optional(string()),
@@ -123,6 +141,7 @@ export {
 
 export type {
   TrashCardConfig,
-  CardStyleConfig
+  CardStyleConfig,
+  DayColorRule
 };
 

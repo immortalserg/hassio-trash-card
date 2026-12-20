@@ -12,11 +12,11 @@ class ItemCard extends BaseItemElement {
       return nothing;
     }
 
-    const customLocalize = setupCustomlocalize(this.hass);
+    const customLocalize = setupCustomlocalize(this.hass, this.config.language);
 
     if (!hasEntities(this.config.entities)) {
       return html`
-      <ha-alert alert-type="error" .title="TrashCard">
+      <ha-alert alert-type="error" .title="TrashCard Plus">
         <b>${customLocalize('card.not_found.title')}</b>
         <div>${customLocalize('card.not_found.description')}</div>
       </ha-alert>
@@ -24,8 +24,8 @@ class ItemCard extends BaseItemElement {
     }
 
     return html`
-      <ha-alert alert-type="warning" .title="TrashCard">
-        <div><b>TrashCard</b></div>
+      <ha-alert alert-type="warning" .title="TrashCard Plus">
+        <div><b>TrashCard Plus</b></div>
         <div>${customLocalize('card.empty.description')}</div>
       </hui-warning>
     `;

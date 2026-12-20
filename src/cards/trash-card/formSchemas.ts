@@ -127,6 +127,73 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
   ];
 
   const appearance: HaFormSchema[] = [
+    {
+      name: 'language',
+      label: customLocalize('editor.form.language.title'),
+      selector: {
+        select: {
+          options: [
+            { value: 'auto', label: customLocalize('editor.form.language.auto') },
+            { value: 'en', label: 'English' },
+            { value: 'de', label: 'Deutsch' },
+            { value: 'fr', label: 'Français' },
+            { value: 'it', label: 'Italiano' },
+            { value: 'es', label: 'Español' },
+            { value: 'pt-PT', label: 'Português (Portugal)' },
+            { value: 'pt-BR', label: 'Português (Brasil)' },
+            { value: 'lb', label: 'Lëtzebuergesch' },
+            { value: 'ru', label: 'Русский' },
+            { value: 'uk', label: 'Українська' },
+            { value: 'cs', label: 'Čeština' },
+            { value: 'da', label: 'Dansk' },
+            { value: 'hu', label: 'Magyar' },
+            { value: 'lv', label: 'Latviešu' },
+            { value: 'nb', label: 'Norsk bokmål' },
+            { value: 'nl', label: 'Nederlands' },
+            { value: 'pl', label: 'Polski' },
+            { value: 'sk', label: 'Slovenčina' },
+            { value: 'sl', label: 'Slovenščina' },
+            { value: 'sv', label: 'Svenska' }
+          ],
+          mode: 'dropdown'
+        }
+      }
+    },
+    {
+      name: 'day_color_rules',
+      label: customLocalize('editor.form.day_color_rules.title'),
+      helper: customLocalize('editor.form.day_color_rules.helper'),
+      selector: {
+        object: {
+          multiple: true,
+          label_field: 'min_days',
+          fields: {
+            min_days: {
+              label: customLocalize('editor.form.day_color_rules.min_days'),
+              selector: { number: { step: 1, mode: 'box' }},
+              required: true
+            },
+            max_days: {
+              label: customLocalize('editor.form.day_color_rules.max_days'),
+              selector: { number: { step: 1, mode: 'box' }},
+              required: true
+            },
+            background: {
+              label: customLocalize('editor.form.day_color_rules.background'),
+              selector: { text: { type: 'text' }}
+            },
+            text_color: {
+              label: customLocalize('editor.form.day_color_rules.text_color'),
+              selector: { text: { type: 'text' }}
+            },
+            icon_color: {
+              label: customLocalize('editor.form.day_color_rules.icon_color'),
+              selector: { text: { type: 'text' }}
+            }
+          }
+        }
+      }
+    },
 
     {
       name: 'card_style',
