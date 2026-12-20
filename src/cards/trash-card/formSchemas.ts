@@ -1,5 +1,5 @@
 import { TRASH_CARD_BADGE_NAME } from './const';
-import { CARDSTYLES, ALIGNMENTSTYLES, COLORMODES, DAYSTYLES, LAYOUTS, LAYOUT_ICONS } from './trash-card-config';
+import { CARDSTYLES, ALIGNMENTSTYLES, COLORMODES, DAYSTYLES, LAYOUTS, LAYOUT_ICONS, BADGE_ORDERS, BADGE_SAME_DAY, BADGE_DISPLAYS } from './trash-card-config';
 
 import type { LocalizeFunc } from '../../utils/ha';
 import type { TrashCardConfig } from './trash-card-config';
@@ -56,7 +56,7 @@ const getPatternSchema = (customLocalize: LocalizeFunc, localize: LocalizeFunc) 
   }
 ];
 
-const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig, localize: LocalizeFunc) => {
+const getSchema = (customLocalize: LocalizeFunc<string>, currentValues: TrashCardConfig, localize: LocalizeFunc) => {
   const settings: HaFormSchema[] = [
 
     {
@@ -329,7 +329,24 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       []
   ];
 
-  const badgeFields = new Set([ 'language', 'day_style', 'day_style_format', 'hide_time_range', 'with_label', 'use_summary', 'color_mode' ]);
+  const badgeFields = new Set([ 'language', 'day_style', 'day_style_format', 'hide_time_range', 'use_summary', 'color_mode' ]);
+  const badgeOptions: HaFormSchema[] = [
+    { name: 'badge_order', values: BADGE_ORDERS },
+    { name: 'badge_same_day', values: BADGE_SAME_DAY },
+    { name: 'badge_display', values: BADGE_DISPLAYS }
+  ].map(({ name, values }) => ({
+    name,
+    label: customLocalize(`editor.form.badge.${name}.title`),
+    selector: {
+      select: {
+        options: values.map(value => ({
+          value,
+          label: customLocalize(`editor.form.badge.${name}.${value}`)
+        })),
+        mode: 'dropdown'
+      }
+    }
+  }));
   const badgeAppearance = appearance.flatMap(field => {
     if (field.type === 'grid') {
       return field.schema.filter(child => badgeFields.has(child.name));
@@ -360,7 +377,7 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       name: '',
       title: customLocalize('editor.form.tabs.appearance'),
       icon: 'mdi:palette',
-      schema: currentValues.type === `custom:${TRASH_CARD_BADGE_NAME}` ? badgeAppearance : appearance
+      schema: currentValues.type === `custom:${TRASH_CARD_BADGE_NAME}` ? [ ...badgeOptions, ...badgeAppearance ] : appearance
     }
   ];
 
