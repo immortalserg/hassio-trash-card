@@ -14,10 +14,10 @@ interface EventContentInfo {
 
 interface FullCalendarApi {
   getOption(name: string): unknown;
+  setOption(name: string, value: unknown): void;
 }
 
 interface NativeCalendarElement extends HTMLElement {
-  options?: Record<string, unknown>;
   calendar?: FullCalendarApi;
   _calendar?: FullCalendarApi;
   _i18n?: { language?: string; locale?: { language?: string } };
@@ -55,34 +55,33 @@ const findPanel = (root: Document | ShadowRoot | Element): CalendarPanel | undef
   return undefined;
 };
 
-const installed = new WeakMap<NativeCalendarElement, { locale: string; original: unknown }>();
+const installed = new WeakMap<NativeCalendarElement, { locale: string; original: unknown; hook: unknown }>();
 
 const install = (panel: CalendarPanel) => {
   const element = panel.shadowRoot?.querySelector('ha-full-calendar') as NativeCalendarElement | null;
   const api = element?.calendar ?? element?._calendar;
-  if (!element?.shadowRoot || !api?.getOption) {
+  if (!element?.shadowRoot || !api?.getOption || !api.setOption) {
     return;
   }
   const locale = element._i18n?.language ?? element._i18n?.locale?.language ?? panel.hass?.locale?.language ?? element.hass?.locale?.language ?? panel.hass?.language ?? element.hass?.language ?? document.documentElement.lang ?? 'en';
   const previous = installed.get(element);
-  if (previous?.locale === locale) {
+  const current = api.getOption('eventContent');
+  if (previous?.locale === locale && current === previous.hook) {
     return;
   }
-  const original = previous ? previous.original : api.getOption('eventContent');
+  const original = previous && current === previous.hook ? previous.original : current;
   if (!element.shadowRoot.querySelector('#trashcard-plus-native-style')) {
     const style = document.createElement('style');
     style.id = 'trashcard-plus-native-style';
     style.textContent = Object.entries(colors).map(([name, color]) => {
       const marker = `.trashcard-plus-native[data-waste-color="${name}"]`;
       return config.mode === 'background'
-        ? `.ha-fc-row-event:has(${marker}), .fc-daygrid-block-event:has(${marker}), .fc-timegrid-event:has(${marker}), .ha-fc-list-event:has(${marker}), .fc-list-event:has(${marker}) { --fc-event-color: ${color} !important; --fc-event-contrast-color: white !important; background-color: ${color} !important; border-color: ${color} !important; color: white !important; } .ha-fc-dot-event:has(${marker}), .fc-daygrid-dot-event:has(${marker}) { --fc-event-color: ${color} !important; } .fc-list-event:has(${marker}) td, .fc-event:has(${marker}) .fc-event-main { color: white !important; }`
+        ? `.ha-fc-row-event:has(${marker}), .fc-daygrid-block-event:has(${marker}), .fc-timegrid-event:has(${marker}), .ha-fc-list-event:has(${marker}), .fc-list-event:has(${marker}) { --fc-event-color: ${color} !important; --fc-event-contrast-color: white !important; background-color: ${color} !important; border-color: ${color} !important; color: white !important; } .ha-fc-dot-event:has(${marker}), .fc-daygrid-dot-event:has(${marker}) { --fc-event-color: ${color} !important; } .fc-list-event:has(${marker}) td, .fc-event:has(${marker}) .fc-event-main { color: white !important; } .fc-daygrid-dot-event:has(${marker}) .fc-daygrid-event-dot, .fc-list-event:has(${marker}) .fc-list-event-dot { border-color: ${color} !important; }`
         : '';
     }).join('\n') + '\n.trashcard-plus-native { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; vertical-align: middle; } .trashcard-plus-native ha-icon { --mdc-icon-size: 15px; flex: none; } .trashcard-plus-native-label { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }';
     element.shadowRoot.append(style);
   }
-  element.options = {
-    ...element.options,
-    eventContent: (info: EventContentInfo, createElement: unknown) => {
+  const hook = (info: EventContentInfo, createElement: unknown) => {
       const presentation = getNativeCalendarWaste(info.event, config, locale || 'en');
       if (!presentation) {
         return typeof original === 'function' ? original(info, createElement) : original ?? true;
@@ -108,9 +107,9 @@ const install = (panel: CalendarPanel) => {
       }
       domNodes.push(container);
       return { domNodes };
-    }
   };
-  installed.set(element, { locale, original });
+  api.setOption('eventContent', hook);
+  installed.set(element, { locale, original, hook });
 };
 
 // The calendar is mounted lazily and replaced during SPA navigation. Only scan
