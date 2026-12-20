@@ -127,6 +127,41 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
   ];
 
   const appearance: HaFormSchema[] = [
+    {
+      name: 'day_color_rules',
+      label: customLocalize('editor.form.day_color_rules.title'),
+      helper: customLocalize('editor.form.day_color_rules.helper'),
+      selector: {
+        object: {
+          multiple: true,
+          label_field: 'min_days',
+          fields: {
+            min_days: {
+              label: customLocalize('editor.form.day_color_rules.min_days'),
+              selector: { number: { step: 1, mode: 'box' }},
+              required: true
+            },
+            max_days: {
+              label: customLocalize('editor.form.day_color_rules.max_days'),
+              selector: { number: { step: 1, mode: 'box' }},
+              required: true
+            },
+            background: {
+              label: customLocalize('editor.form.day_color_rules.background'),
+              selector: { text: { type: 'text' }}
+            },
+            text_color: {
+              label: customLocalize('editor.form.day_color_rules.text_color'),
+              selector: { text: { type: 'text' }}
+            },
+            icon_color: {
+              label: customLocalize('editor.form.day_color_rules.icon_color'),
+              selector: { text: { type: 'text' }}
+            }
+          }
+        }
+      }
+    },
 
     {
       name: 'card_style',

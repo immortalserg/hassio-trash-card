@@ -114,6 +114,7 @@ All the options listed below are available in the lovelace editor, but configuri
 | `card_style`            | `card`, `chip` or `icon` | `card`   | Switch between the events style `Standard card`, `Chip card` or a new `Icon` predefined layout. |
 | `alignment_style`            | `left`, `center`, `right` or `space` | `left`   | Switch between alignments on `Chip card` card_style. |
 | `color_mode`            | `background` or `icon` | `background`   | Select whether the color settings should be applied to the background or to the icon. |
+| `day_color_rules` | list of rules | none | Optional color overrides based on the number of calendar days before collection. First matching rule wins. |
 | `refresh_rate`            | integer | 60   | Check for changes in the calendar every x minutes. By default it will check every 60 minutes. Values can be set from 5 to 1440. |
 | `debug`            | boolean | `false`   | Option to enable debug mode to help fixing bugs ;) . |
 | `icon_size`            | integer | 40 | Size of the icons in px if you choose `card_style` as `icon` . |
@@ -241,3 +242,26 @@ pattern:
 [hacs]: https://hacs.xyz
 [ui-lovelace-minimalist]: https://ui-lovelace-minimalist.github.io/UI/
 [release-url]: https://github.com/idaho/hassio-trash-card/releases
+
+
+### Collection-date colors
+
+In the Appearance editor or in YAML, set optional inclusive day ranges:
+
+```yaml
+day_color_rules:
+  - min_days: 0
+    max_days: 1
+    background: "#b71c1c"
+    text_color: "#ffffff"
+  - min_days: 2
+    max_days: 2
+    background: "#fdd835"
+    text_color: "#212121"
+```
+
+Each rule supports optional CSS colors (`background`, `text_color` and `icon_color`).
+The first matching rule takes priority; missing fields and unmatched items retain their
+normal styling. Day zero is today and negative numbers represent past start dates.
+For card-mod, the item host and its internal card/badge expose `data-days`
+(e.g. `ha-card[data-days="2"]`); the existing classes remain available.

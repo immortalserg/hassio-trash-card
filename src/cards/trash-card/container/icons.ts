@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { customElement, property, state } from 'lit/decorators.js';
 import { TRASH_CARD_NAME } from '../const';
+import { daysTill } from '../../../utils/daysTill';
 
 import '../items/icon';
 
@@ -51,6 +52,7 @@ class Icons extends LitElement implements BaseContainerElement {
           ${this.items.map((item, idx) => html`
               <trash-card-icon-card
                 key=${`card-${idx}-${item.content.uid}`}
+                data-days=${daysTill(new Date(), item.date.start)}
                 .item=${{ ...item, nextEvent: idx === 0 }}
                 .config=${this.config}
                 .hass=${this.hass}
