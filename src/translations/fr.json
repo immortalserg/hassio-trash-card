@@ -1,6 +1,27 @@
 {
     "editor": {
         "form": {
+          "badge": {
+            "badge_order": {
+              "title": "Position du badge",
+              "first": "Prochain événement",
+              "second": "Deuxième événement",
+              "third": "Troisième événement"
+            },
+            "badge_same_day": {
+              "title": "Événements le même jour",
+              "single": "Événements séparés",
+              "count": "Premier événement + nombre",
+              "all": "Afficher tous les événements"
+            },
+            "badge_display": {
+              "title": "Affichage du badge",
+              "icon": "Icône seule",
+              "name": "Icône et nom",
+              "date": "Icône et date",
+              "name_date": "Icône, nom et date"
+            }
+          },
             "color_picker": {
                 "values": {
                     "default": "Couleur par défaut"
