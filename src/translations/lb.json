@@ -1,6 +1,27 @@
 {
     "editor": {
         "form": {
+          "badge": {
+            "badge_order": {
+              "title": "Positioun vum Badge",
+              "first": "Nächst Evenement",
+              "second": "Zweet Evenement",
+              "third": "Drëtt Evenement"
+            },
+            "badge_same_day": {
+              "title": "Evenementer um selwechten Dag",
+              "single": "Eenzel Evenementer",
+              "count": "Éischt Evenement + Zuel",
+              "all": "All Evenementer weisen"
+            },
+            "badge_display": {
+              "title": "Badge-Affichage",
+              "icon": "Nëmmen d'Symbol",
+              "name": "Symbol an Numm",
+              "date": "Symbol an Datum",
+              "name_date": "Symbol, Numm an Datum"
+            }
+          },
             "color_picker": {
                 "values": {
                     "default": "Standardfaarf"

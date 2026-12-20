@@ -302,4 +302,12 @@ Add **TrashCard Plus — Next collection** from the view's badge picker, or use 
       color: grey
 ```
 
-The badge shows the earliest upcoming collection and adds `+1`, `+2`, etc. for other distinct events whose start date is the same. Later dates are not counted. Hover over the badge to see all collection labels for that day. Copy calendar, pattern, language and day-color rules from an existing TrashCard Plus configuration if desired. The badge counts all matching calendar events on that date, regardless of `event_grouping`.
+The badge supports these appearance options:
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `badge_order` | `first`, `second`, `third` | `first` |
+| `badge_same_day` | `single` (individual event), `count` (first plus +N), `all` (all events on the day) | `count` |
+| `badge_display` | `icon`, `name` (icon and name), `date` (icon and date), `name_date` (icon, name and date) | `name_date` |
+
+With `single`, the position selects an individual chronological event. With `count` or `all`, the position selects a distinct collection day, so three badges can show three different dates. The counter shows the number of additional distinct events on that date. In `all` mode, each event has its own icon, and names are displayed when the selected display mode includes names. Later dates are not counted. Hover over the badge to see all collection labels for that day. Copy calendar, pattern, language and day-color rules from an existing TrashCard Plus configuration if desired. The badge counts all matching calendar events on that date, regardless of `event_grouping`.

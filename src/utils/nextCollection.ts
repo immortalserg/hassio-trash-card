@@ -1,28 +1,37 @@
 import { getDayFromDate } from './getDayFromDate';
 
 import type { CalendarItem } from './calendarItem';
+import type { TrashCardConfig } from '../cards/trash-card/trash-card-config';
 
-// A calendar event can match multiple patterns. Its mapped items share the
-// original content object, so only count that event once.
-const nextCollection = (items: CalendarItem[], now: Date): CalendarItem[] => {
+// Overlapping patterns share the same source content object; count the event once.
+const nextCollection = (
+  items: CalendarItem[],
+  now: Date,
+  order: TrashCardConfig['badge_order'] = 'first',
+  sameDay: TrashCardConfig['badge_same_day'] = 'count'
+): CalendarItem[] => {
   const today = getDayFromDate(now);
   const seen = new Set<CalendarItem['content']>();
   const ordered = items.filter(item => getDayFromDate(item.date.start) >= today).
-    sort((first, second) => first.date.start.getTime() - second.date.start.getTime());
+    sort((first, second) => first.date.start.getTime() - second.date.start.getTime()).
+    filter(item => {
+      if (seen.has(item.content)) {
+        return false;
+      }
+      seen.add(item.content);
 
-  if (ordered.length === 0) {
-    return [];
+      return true;
+    });
+  const position = { first: 0, second: 1, third: 2 }[order];
+
+  if (sameDay === 'single') {
+    return ordered.slice(position, position + 1);
   }
-  const firstDay = getDayFromDate(ordered[0].date.start);
 
-  return ordered.filter(item => {
-    if (getDayFromDate(item.date.start) !== firstDay || seen.has(item.content)) {
-      return false;
-    }
-    seen.add(item.content);
+  const dates = [ ...new Set(ordered.map(item => getDayFromDate(item.date.start))) ];
+  const date = dates[position];
 
-    return true;
-  });
+  return date ? ordered.filter(item => getDayFromDate(item.date.start) === date) : [];
 };
 
 export { nextCollection };

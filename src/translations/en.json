@@ -1,6 +1,27 @@
 {
     "editor": {
         "form": {
+          "badge": {
+            "badge_order": {
+              "title": "Badge position",
+              "first": "Next event",
+              "second": "Second event",
+              "third": "Third event"
+            },
+            "badge_same_day": {
+              "title": "Same-day events",
+              "single": "Separate events",
+              "count": "First event + count",
+              "all": "Show all events"
+            },
+            "badge_display": {
+              "title": "Badge display",
+              "icon": "Icon only",
+              "name": "Icon and name",
+              "date": "Icon and date",
+              "name_date": "Icon, name and date"
+            }
+          },
             "color_picker": {
                 "values": {
                     "default": "Default color"

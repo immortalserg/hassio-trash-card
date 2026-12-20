@@ -67,7 +67,9 @@ export class TrashCardBadge extends LitElement {
       day_style: 'counter',
       color_mode: 'icon',
       hide_time_range: true,
-      with_label: true,
+      badge_order: 'first',
+      badge_same_day: 'count',
+      badge_display: 'name_date',
       pattern: [ fallbackPattern ]
     };
   }
@@ -84,6 +86,9 @@ export class TrashCardBadge extends LitElement {
       with_label: true,
       ...config,
       layout: config.layout ?? 'default',
+      badge_order: config.badge_order ?? 'first',
+      badge_same_day: config.badge_same_day ?? 'count',
+      badge_display: config.badge_display ?? (config.with_label === false ? 'date' : 'name_date'),
       pattern: config.pattern?.some(pattern => pattern.type === 'others') ?
         config.pattern :
         [ ...config.pattern ?? [], fallbackPattern ],
@@ -150,7 +155,7 @@ export class TrashCardBadge extends LitElement {
     }, new Debugger(), config, getTimeZoneOffset()).
       then(items => {
         if (this.isCurrentRequest(requestId)) {
-          this.collections = nextCollection(items, now);
+          this.collections = nextCollection(items, now, config.badge_order, config.badge_same_day);
         }
       }).
       catch(() => {
@@ -178,28 +183,44 @@ export class TrashCardBadge extends LitElement {
       </ha-badge>`;
     }
 
-    const remaining = collections.length - 1;
+    const display = config.badge_display ?? 'name_date';
+    const showName = display === 'name' || display === 'name_date';
+    const showDate = display === 'date' || display === 'name_date';
+    const showAll = config.badge_same_day === 'all';
+    const remaining = config.badge_same_day === 'count' ? collections.length - 1 : 0;
     const date = getDateString(item, config.hide_time_range, config.day_style, config.day_style_format, hass, config.language);
     const style = {
       ...getColoredStyle(config.color_mode, item, this, hass.themes.darkMode),
       ...getDayColorStyle(config.day_color_rules, daysTill(new Date(), item.date.start))
     };
-    const picture = getPicture(item.picture, hass);
-    const tooltip = collections.map(collection => collection.label).join('\n');
+    const displayedItems = showAll ? collections : [ item ];
+    const names = displayedItems.map(collection => collection.label).join(' · ');
+    const content = showDate ? date : names;
+    const tooltip = `${collections.map(collection => collection.label).join('\n')}\n${date}`;
+    const iconOnly = display === 'icon' && remaining === 0;
+    const icons = displayedItems.map(collection => {
+      const picture = getPicture(collection.picture, hass);
+
+      return picture ?
+        html`<img src=${picture} alt="">` :
+        html`<ha-icon .icon=${collection.icon ?? 'mdi:trash-can-outline'}></ha-icon>`;
+    });
 
     return html`
-      <ha-badge .label=${config.with_label ? item.label : undefined}
-        style=${styleMap(style)} title=${tooltip}>
-        ${picture ?
-    html`<img slot="icon" src=${picture} alt="">` :
-    html`<ha-icon slot="icon" .icon=${item.icon ?? 'mdi:trash-can-outline'}></ha-icon>`}
-        ${date}${remaining > 0 ? html` <span class="additional">+${remaining}</span>` : nothing}
+      <ha-badge .label=${showName && showDate ? names : undefined}
+        .iconOnly=${iconOnly && displayedItems.length === 1}
+        style=${styleMap(style)} title=${tooltip} aria-label=${tooltip}>
+        <span slot="icon" class="icons">${icons}</span>
+        ${showDate || showName ? content : nothing}
+        ${remaining > 0 ? html` <span class="additional">+${remaining}</span>` : nothing}
       </ha-badge>`;
   }
 
   public static readonly styles = css`
       :host { display: inline-flex; align-items: center; }
       .additional { font-weight: 700; white-space: nowrap; }
-      img { object-fit: contain; }
+      .icons { display: inline-flex; gap: 4px; align-items: center; }
+      .icons ha-icon { flex: none; }
+      img { width: 18px; height: 18px; object-fit: contain; }
     `;
 }

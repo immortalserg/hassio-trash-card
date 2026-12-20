@@ -40,6 +40,10 @@ const COLORMODES = [
   'icon'
 ] as const;
 
+const BADGE_ORDERS = [ 'first', 'second', 'third' ] as const;
+const BADGE_SAME_DAY = [ 'single', 'count', 'all' ] as const;
+const BADGE_DISPLAYS = [ 'icon', 'name', 'date', 'name_date' ] as const;
+
 interface DayColorRule {
   min_days: number;
   max_days: number;
@@ -50,6 +54,9 @@ interface DayColorRule {
 
 interface TrashCardConfig {
   language?: string;
+  badge_order?: typeof BADGE_ORDERS[number];
+  badge_same_day?: typeof BADGE_SAME_DAY[number];
+  badge_display?: typeof BADGE_DISPLAYS[number];
   day_color_rules?: DayColorRule[];
   entities?: string[];
   pattern?: ItemSettings[];
@@ -85,6 +92,9 @@ const entityCardConfigStruct = assign(
   defaultConfigStruct,
   object({
     language: optional(string()),
+    badge_order: optional(union([ literal('first'), literal('second'), literal('third') ])),
+    badge_same_day: optional(union([ literal('single'), literal('count'), literal('all') ])),
+    badge_display: optional(union([ literal('icon'), literal('name'), literal('date'), literal('name_date') ])),
     day_color_rules: optional(array(object({
       min_days: integer(),
       max_days: integer(),
@@ -131,6 +141,9 @@ const entityCardConfigStruct = assign(
 
 export {
   entityCardConfigStruct,
+  BADGE_ORDERS,
+  BADGE_SAME_DAY,
+  BADGE_DISPLAYS,
   DAYSTYLES,
   COLORMODES,
   CARDSTYLES,

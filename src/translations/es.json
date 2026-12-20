@@ -1,6 +1,27 @@
 {
     "editor": {
         "form": {
+          "badge": {
+            "badge_order": {
+              "title": "Posición de la insignia",
+              "first": "Próximo evento",
+              "second": "Segundo evento",
+              "third": "Tercer evento"
+            },
+            "badge_same_day": {
+              "title": "Eventos del mismo día",
+              "single": "Eventos separados",
+              "count": "Primer evento + cantidad",
+              "all": "Mostrar todos los eventos"
+            },
+            "badge_display": {
+              "title": "Visualización de la insignia",
+              "icon": "Solo icono",
+              "name": "Icono y nombre",
+              "date": "Icono y fecha",
+              "name_date": "Icono, nombre y fecha"
+            }
+          },
             "color_picker": {
                 "values": {
                     "default": "Color predeterminado"
