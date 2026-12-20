@@ -127,7 +127,7 @@
   "card": {
     "not_found": {
       "title": "Entità non trovata",
-      "description": "Per far funzionare TrashCard, selezionare almeno un'entità di calendario."
+      "description": "Per far funzionare TrashCard Plus, selezionare almeno un'entità di calendario."
     },
     "empty": {
       "description": "Al momento non è stato trovato alcun evento. Questo messaggio è disponibile solo durante la modifica."

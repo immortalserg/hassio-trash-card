@@ -24,7 +24,7 @@ class Debug extends LitElement {
 
   public render () {
     return html`<ha-card class="debug-container">
-        <trash-card-title>
+        <trash-card-plus-title>
           <span slot="title">DEBUG LOG</span>
           <ha-icon-button
             .label="copy debug log to clipboard"
@@ -34,13 +34,13 @@ class Debug extends LitElement {
           >
             <ha-icon icon="mdi:content-copy"></ha-icon>
           </ha-icon-button>
-        </trash-card-title>
+        </trash-card-plus-title>
 
         <div class="content">
           ${this.logs?.map(item => html`
-            <trash-card-logrow
+            <trash-card-plus-logrow
               .item=${item}
-            ></trash-card-logrow>
+            ></trash-card-plus-logrow>
             `)}
         </div>
     </ha-card>`;
