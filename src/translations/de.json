@@ -1,6 +1,27 @@
 {
     "editor": {
         "form": {
+          "badge": {
+            "badge_order": {
+              "title": "Position des Abzeichens",
+              "first": "Nächstes Ereignis",
+              "second": "Zweites Ereignis",
+              "third": "Drittes Ereignis"
+            },
+            "badge_same_day": {
+              "title": "Ereignisse am selben Tag",
+              "single": "Einzelne Ereignisse",
+              "count": "Erstes Ereignis + Anzahl",
+              "all": "Alle Ereignisse anzeigen"
+            },
+            "badge_display": {
+              "title": "Anzeige des Abzeichens",
+              "icon": "Nur Symbol",
+              "name": "Symbol und Name",
+              "date": "Symbol und Datum",
+              "name_date": "Symbol, Name und Datum"
+            }
+          },
             "color_picker": {
                 "values": {
                     "default": "Standard-Farbe"
