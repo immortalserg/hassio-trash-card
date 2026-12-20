@@ -279,3 +279,27 @@ Calendar event titles and custom pattern labels are not automatically translated
 ### Migrating or using both cards
 
 Keep `type: custom:trash-card` for the upstream card. Use `type: custom:trash-card-plus` for this fork and keep the rest of the configuration. Internal element names are prefixed with `trash-card-plus-`; update any card-mod shadow DOM selectors that refer to them.
+
+### Dashboard badge
+
+Add **TrashCard Plus — Next collection** from the view's badge picker, or use this configuration under `badges:`:
+
+```yaml
+- type: custom:trash-card-plus-badge
+  entities:
+    - calendar.waste_collection
+  next_days: 90
+  day_style: counter
+  color_mode: icon
+  pattern:
+    - type: paper
+      pattern: Paper
+      label: Paper
+      icon: mdi:newspaper
+      color: blue
+    - type: others
+      icon: mdi:trash-can-outline
+      color: grey
+```
+
+The badge shows the earliest upcoming collection and adds `+1`, `+2`, etc. for other distinct events whose start date is the same. Later dates are not counted. Hover over the badge to see all collection labels for that day. Copy calendar, pattern, language and day-color rules from an existing TrashCard Plus configuration if desired. The badge counts all matching calendar events on that date, regardless of `event_grouping`.
