@@ -15,7 +15,9 @@ import { getDateString } from '../utils/getDateString';
 import { daysTill } from '../utils/daysTill';
 import { getPicture } from '../utils/getPicture';
 import { hasEntities } from '../utils/hasEntities';
-import setupCustomlocalize from '../localize';
+import setupCustomlocalize, { getCardLocale } from '../localize';
+import { localizeBadgeWaste } from '../utils/badgeWasteTypes';
+import { colors } from '../utils/defaultHaCardStyle';
 
 import type { PropertyValues } from 'lit';
 import type { HomeAssistant } from '../utils/ha';
@@ -167,15 +169,15 @@ export class TrashCardBadge extends LitElement {
 
   protected render () {
     // eslint-disable-next-line @typescript-eslint/no-this-alias
-    const { hass, config, collections } = this;
+    const { hass, config, collections: rawCollections } = this;
 
     if (!hass || !config) {
       return nothing;
     }
 
-    const item = collections?.[0];
+    const collections = rawCollections?.map(collection => localizeBadgeWaste(collection, config, getCardLocale(hass, config.language))) ?? [];
 
-    if (!item) {
+    if (collections.length === 0) {
       const localize = setupCustomlocalize(hass, config.language);
 
       return html`<ha-badge title=${hasEntities(config.entities) ? 'TrashCard Plus' : localize('card.not_found.description')}>
@@ -183,6 +185,7 @@ export class TrashCardBadge extends LitElement {
       </ha-badge>`;
     }
 
+    const item = collections[0];
     const display = config.badge_display ?? 'name_date';
     const showName = display === 'name' || display === 'name_date';
     const showDate = display === 'date' || display === 'name_date';
@@ -198,12 +201,17 @@ export class TrashCardBadge extends LitElement {
     const content = showDate ? date : names;
     const tooltip = `${collections.map(collection => collection.label).join('\n')}\n${date}`;
     const iconOnly = display === 'icon' && remaining === 0;
+    const dayStyle = getDayColorStyle(config.day_color_rules, daysTill(new Date(), item.date.start));
     const icons = displayedItems.map(collection => {
       const picture = getPicture(collection.picture, hass);
+      const rgb = colors[collection.color ?? 'disabled'];
+      const iconStyle = {
+        color: dayStyle['--badge-color'] ?? (config.color_mode === 'icon' && rgb ? `rgb(${rgb})` : 'var(--badge-color)')
+      };
 
       return picture ?
         html`<img src=${picture} alt="">` :
-        html`<ha-icon .icon=${collection.icon ?? 'mdi:trash-can-outline'}></ha-icon>`;
+        html`<ha-icon style=${styleMap(iconStyle)} .icon=${collection.icon ?? 'mdi:trash-can-outline'}></ha-icon>`;
     });
 
     return html`
