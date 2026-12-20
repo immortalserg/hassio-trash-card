@@ -1,3 +1,4 @@
+import { TRASH_CARD_BADGE_NAME } from './const';
 import { CARDSTYLES, ALIGNMENTSTYLES, COLORMODES, DAYSTYLES, LAYOUTS, LAYOUT_ICONS } from './trash-card-config';
 
 import type { LocalizeFunc } from '../../utils/ha';
@@ -328,6 +329,15 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       []
   ];
 
+  const badgeFields = new Set([ 'language', 'day_style', 'day_style_format', 'hide_time_range', 'with_label', 'use_summary', 'color_mode' ]);
+  const badgeAppearance = appearance.flatMap(field => {
+    if (field.type === 'grid') {
+      return field.schema.filter(child => badgeFields.has(child.name));
+    }
+
+    return badgeFields.has(field.name) ? [ field ] : [];
+  });
+
   const schema: HaFormSchema[] = [
     {
       name: 'entities',
@@ -350,7 +360,7 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       name: '',
       title: customLocalize('editor.form.tabs.appearance'),
       icon: 'mdi:palette',
-      schema: appearance
+      schema: currentValues.type === `custom:${TRASH_CARD_BADGE_NAME}` ? badgeAppearance : appearance
     }
   ];
 
