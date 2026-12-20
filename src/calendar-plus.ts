@@ -1,4 +1,4 @@
-/* eslint-disable */
+/* eslint-disable no-underscore-dangle -- HA internal calendar and internationalization properties differ by version. */
 // Optional standalone module for the built-in HA calendar panel.
 // Uses FullCalendar's content hook; never edits events or calls the backend.
 import { getNativeCalendarWaste, parseNativeCalendarConfig } from './utils/nativeCalendarWaste';
@@ -13,19 +13,19 @@ interface EventContentInfo {
 }
 
 interface FullCalendarApi {
-  getOption(name: string): unknown;
-  setOption(name: string, value: unknown): void;
+  getOption (name: string): unknown;
+  setOption (name: string, value: unknown): void;
 }
 
 interface NativeCalendarElement extends HTMLElement {
   calendar?: FullCalendarApi;
   _calendar?: FullCalendarApi;
-  _i18n?: { language?: string; locale?: { language?: string } };
-  hass?: { language?: string; locale?: { language?: string } };
+  _i18n?: { language?: string; locale?: { language?: string }};
+  hass?: { language?: string; locale?: { language?: string }};
 }
 
 interface CalendarPanel extends HTMLElement {
-  hass?: { language?: string; locale?: { language?: string } };
+  hass?: { language?: string; locale?: { language?: string }};
 }
 
 const config = parseNativeCalendarConfig(new URL(import.meta.url).searchParams);
@@ -82,31 +82,31 @@ const install = (panel: CalendarPanel) => {
     element.shadowRoot.append(style);
   }
   const hook = (info: EventContentInfo, createElement: unknown) => {
-      const presentation = getNativeCalendarWaste(info.event, config, locale || 'en');
-      if (!presentation) {
-        return typeof original === 'function' ? original(info, createElement) : original ?? true;
-      }
-      const container = document.createElement('span');
-      container.className = 'trashcard-plus-native';
-      container.dataset.wasteColor = presentation.color;
-      const icon = document.createElement('ha-icon');
-      icon.setAttribute('icon', presentation.icon);
-      icon.setAttribute('aria-hidden', 'true');
-      icon.style.color = config.mode === 'icon' ? colors[presentation.color] ?? 'currentColor' : 'currentColor';
-      const label = document.createElement('span');
-      label.className = 'trashcard-plus-native-label';
-      label.textContent = presentation.label;
-      container.title = presentation.label;
-      container.append(icon, label);
-      const domNodes: HTMLElement[] = [];
-      if (info.timeText) {
-        const time = document.createElement('span');
-        time.className = info.timeClass ?? 'fc-event-time';
-        time.textContent = info.timeText;
-        domNodes.push(time);
-      }
-      domNodes.push(container);
-      return { domNodes };
+    const presentation = getNativeCalendarWaste(info.event, config, locale || 'en');
+    if (!presentation) {
+      return typeof original === 'function' ? original(info, createElement) : original ?? true;
+    }
+    const container = document.createElement('span');
+    container.className = 'trashcard-plus-native';
+    container.dataset.wasteColor = presentation.color;
+    const icon = document.createElement('ha-icon');
+    icon.setAttribute('icon', presentation.icon);
+    icon.setAttribute('aria-hidden', 'true');
+    icon.style.color = config.mode === 'icon' ? colors[presentation.color] ?? 'currentColor' : 'currentColor';
+    const label = document.createElement('span');
+    label.className = 'trashcard-plus-native-label';
+    label.textContent = presentation.label;
+    container.title = presentation.label;
+    container.append(icon, label);
+    const domNodes: HTMLElement[] = [];
+    if (info.timeText) {
+      const time = document.createElement('span');
+      time.className = info.timeClass ?? 'fc-event-time';
+      time.textContent = info.timeText;
+      domNodes.push(time);
+    }
+    domNodes.push(container);
+    return { domNodes };
   };
   api.setOption('eventContent', hook);
   installed.set(element, { locale, original, hook });
