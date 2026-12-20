@@ -19,6 +19,9 @@ interface FullCalendarApi {
 interface NativeCalendarElement extends HTMLElement {
   options?: Record<string, unknown>;
   calendar?: FullCalendarApi;
+  _calendar?: FullCalendarApi;
+  _i18n?: { language?: string; locale?: { language?: string } };
+  hass?: { language?: string; locale?: { language?: string } };
 }
 
 interface CalendarPanel extends HTMLElement {
@@ -56,15 +59,16 @@ const installed = new WeakMap<NativeCalendarElement, { locale: string; original:
 
 const install = (panel: CalendarPanel) => {
   const element = panel.shadowRoot?.querySelector('ha-full-calendar') as NativeCalendarElement | null;
-  if (!element?.shadowRoot || !element.calendar?.getOption) {
+  const api = element?.calendar ?? element?._calendar;
+  if (!element?.shadowRoot || !api?.getOption) {
     return;
   }
-  const locale = panel.hass?.locale?.language ?? panel.hass?.language ?? document.documentElement.lang ?? 'en';
+  const locale = element._i18n?.language ?? element._i18n?.locale?.language ?? panel.hass?.locale?.language ?? element.hass?.locale?.language ?? panel.hass?.language ?? element.hass?.language ?? document.documentElement.lang ?? 'en';
   const previous = installed.get(element);
   if (previous?.locale === locale) {
     return;
   }
-  const original = previous ? previous.original : element.calendar.getOption('eventContent');
+  const original = previous ? previous.original : api.getOption('eventContent');
   if (!element.shadowRoot.querySelector('#trashcard-plus-native-style')) {
     const style = document.createElement('style');
     style.id = 'trashcard-plus-native-style';
